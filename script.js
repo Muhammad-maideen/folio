@@ -32,27 +32,123 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 2. Preloader Handler
+    // 2. Preloader Handler - Cursor Scroll-Down GSAP Zoom Animation & Home Landing
     const preloader = document.getElementById('preloader');
-    if (preloader) {
-        const hidePreloader = () => {
-            setTimeout(() => {
+    const preloaderImg = document.querySelector('.preloader-fullscreen-img');
+
+    if (preloader && preloaderImg) {
+        let isZooming = false;
+        let preloaderHidden = false;
+
+        // Force browser scroll position to top (Home section) on load
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        // Pause Lenis smooth scrolling while preloader is active so wheel events do not scroll the page
+        if (lenis) {
+            lenis.scrollTo(0, { immediate: true });
+            lenis.stop();
+        }
+
+        const triggerZoomIntro = () => {
+            if (isZooming) return;
+            isZooming = true;
+
+            // Keep viewport firmly locked at top (Home section)
+            window.scrollTo(0, 0);
+            if (lenis) {
+                lenis.scrollTo(0, { immediate: true });
+            }
+
+            const onCompleteHandler = () => {
+                preloaderHidden = true;
                 preloader.classList.add('loaded');
-                setTimeout(() => {
-                    preloader.style.display = 'none';
-                    // Refresh ScrollTrigger once DOM layout stabilizes
-                    if (typeof ScrollTrigger !== 'undefined') {
-                        ScrollTrigger.refresh();
-                    }
-                }, 500);
-            }, 300);
+                preloader.style.display = 'none';
+
+                // Ensure we land exactly at Home (top) section
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                if (lenis) {
+                    lenis.scrollTo(0, { immediate: true });
+                    lenis.start(); // Resume smooth scrolling for the site
+                }
+
+                if (typeof ScrollTrigger !== 'undefined') {
+                    ScrollTrigger.refresh();
+                }
+            };
+
+            if (typeof gsap !== 'undefined') {
+                const tl = gsap.timeline({
+                    onComplete: onCompleteHandler
+                });
+
+                // Smooth all-sides zoom animated in GSAP from small to full-screen
+                tl.to(preloaderImg, {
+                    scale: 1.25,
+                    duration: 1.8,
+                    ease: 'power2.inOut'
+                })
+                    .to(preloader, {
+                        opacity: 0,
+                        duration: 0.8,
+                        ease: 'power2.out'
+                    }, '-=0.5'); // Seamless fade out as it reaches fullscreen
+            } else {
+                preloader.style.transition = 'opacity 0.8s ease';
+                preloader.style.opacity = '0';
+                setTimeout(onCompleteHandler, 800);
+            }
         };
 
-        if (document.readyState === 'complete') {
-            hidePreloader();
-        } else {
-            window.addEventListener('load', hidePreloader);
-        }
+        // 1. Mouse wheel / trackpad: intercept and prevent default background page scroll
+        window.addEventListener('wheel', (e) => {
+            if (!preloaderHidden) {
+                e.preventDefault();
+                if (e.deltaY > 0) {
+                    triggerZoomIntro();
+                }
+            }
+        }, { passive: false });
+
+        // 2. Mobile touch swipe gesture: intercept and prevent default background page scroll
+        let touchStartY = 0;
+        window.addEventListener('touchstart', (e) => {
+            if (!preloaderHidden && e.touches && e.touches.length > 0) {
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!preloaderHidden) {
+                e.preventDefault();
+                if (e.touches && e.touches.length > 0) {
+                    const touchDiff = touchStartY - e.touches[0].clientY;
+                    if (Math.abs(touchDiff) > 20) {
+                        triggerZoomIntro();
+                    }
+                }
+            }
+        }, { passive: false });
+
+        // 3. Arrow Down / PageDown / Space key
+        window.addEventListener('keydown', (e) => {
+            if (!preloaderHidden && ['ArrowDown', 'PageDown', ' '].includes(e.key)) {
+                e.preventDefault();
+                triggerZoomIntro();
+            }
+        });
+
+        // 4. Click / tap anywhere as instant trigger
+        preloader.addEventListener('click', triggerZoomIntro);
+
+        // 5. Gentle fallback after 7 seconds if no scroll occurs
+        setTimeout(() => {
+            if (!isZooming) {
+                triggerZoomIntro();
+            }
+        }, 7000);
     }
 
     // 3. Sticky Navbar & Scroll-to-Top Button
@@ -266,26 +362,28 @@ document.addEventListener('DOMContentLoaded', () => {
         counters.forEach(c => counterObserver.observe(c));
     }
 
-    // 9. Interactive 3D Tilt on Cards
-    const tiltCards = document.querySelectorAll('.portfolio-style-one, .project-card, .services-style-one-item, .pricing-style-one-item');
-    tiltCards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
+    // 9. Interactive 3D Tilt on Cards (pointer devices only)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const tiltCards = document.querySelectorAll('.portfolio-style-one, .project-card, .services-style-one-item, .pricing-style-one-item');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
 
-            const rotateX = ((y - centerY) / centerY) * -7;
-            const rotateY = ((x - centerX) / centerX) * 7;
+                const rotateX = ((y - centerY) / centerY) * -7;
+                const rotateY = ((x - centerX) / centerX) * 7;
 
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
         });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-        });
-    });
+    }
 
     // 10. GSAP & ScrollTrigger Animations
     function initGSAPAnimations() {
@@ -350,7 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const scrollTexts = document.querySelectorAll('.text-scroll-animation .text');
         if (scrollTexts.length > 0 && typeof ScrollTrigger !== 'undefined') {
             scrollTexts.forEach(txt => {
-                gsap.fromTo(txt, 
+                gsap.fromTo(txt,
                     {
                         backgroundSize: '0% 100%, 100% 100%'
                     },
@@ -423,9 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const cardsContainer = projectWrapper.querySelector('.cards-container');
                     const cardsH = cardsContainer ? cardsContainer.offsetHeight : projectWrapper.offsetHeight;
                     const headingH = stickyHeading.offsetHeight;
-                    const scrollRange = projectWrapper.offsetHeight - window.innerHeight + 100;
-                    const maxAllowed = Math.max(150, (cardsH - headingH) * 0.45);
-                    return Math.min(maxAllowed, Math.max(150, scrollRange * 0.36));
+                    return Math.min(180, Math.max(90, (cardsH - headingH) * 0.12));
                 };
 
                 const tween = gsap.to(stickyHeading, {
@@ -434,8 +530,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     scrollTrigger: {
                         trigger: projectWrapper,
                         start: "top top+=80",
-                        end: "bottom 30%",
-                        scrub: 1.2,
+                        end: "top+=450 top",
+                        scrub: 1,
                         invalidateOnRefresh: true
                     }
                 });
@@ -451,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const getMaxTravelMobile = () => {
                     const cardsContainer = projectWrapper.querySelector('.cards-container');
                     const cardsH = cardsContainer ? cardsContainer.offsetHeight : projectWrapper.offsetHeight;
-                    return Math.max(100, (cardsH - stickyHeading.offsetHeight) * 0.32);
+                    return Math.min(110, Math.max(60, (cardsH - stickyHeading.offsetHeight) * 0.08));
                 };
 
                 const tween = gsap.to(stickyHeading, {
@@ -460,8 +556,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     scrollTrigger: {
                         trigger: projectWrapper,
                         start: "top top+=70",
-                        end: "bottom 20%",
-                        scrub: 1,
+                        end: "top+=350 top",
+                        scrub: 0.9,
                         invalidateOnRefresh: true
                     }
                 });
@@ -473,7 +569,102 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // G. Services & Project Cards Stagger
+        // G. Sticky Stacking Project Cards (Cards stay pinned while following cards slide over them)
+        let projectStackTweens = [];
+
+        function getStackLayoutConfig() {
+            const w = window.innerWidth;
+            if (w >= 992) {
+                return { cols: 2, baseTop: 92, stepTop: 14, maxOffsetSteps: 4, minScale: 0.94 };
+            }
+            if (w >= 768) {
+                return { cols: 2, baseTop: 84, stepTop: 12, maxOffsetSteps: 4, minScale: 0.94 };
+            }
+            return { cols: 1, baseTop: 74, stepTop: 8, maxOffsetSteps: 4, minScale: 0.95 };
+        }
+
+        function rebuildProjectStackCards() {
+            projectStackTweens.forEach(t => {
+                if (t.scrollTrigger) t.scrollTrigger.kill();
+                t.kill();
+            });
+            projectStackTweens = [];
+
+            const allCards = Array.from(document.querySelectorAll('.project-item'));
+            gsap.set(allCards, { clearProps: 'transform,filter,opacity' });
+
+            const visibleCards = allCards.filter(
+                item => !item.classList.contains('filter-hidden') && item.style.display !== 'none'
+            );
+
+            const cfg = getStackLayoutConfig();
+            const rows = [];
+            for (let i = 0; i < visibleCards.length; i += cfg.cols) {
+                rows.push(visibleCards.slice(i, i + cfg.cols));
+            }
+
+            rows.forEach((rowCards, rIdx) => {
+                const stackTop = cfg.baseTop + Math.min(rIdx, cfg.maxOffsetSteps) * cfg.stepTop;
+                const stackZ = 10 + rIdx;
+                rowCards.forEach(card => {
+                    card.style.setProperty('--stack-top', stackTop + 'px');
+                    card.style.setProperty('--stack-z', String(stackZ));
+                });
+            });
+
+            if (
+                typeof ScrollTrigger === 'undefined' ||
+                window.innerHeight <= 540 ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ) {
+                return;
+            }
+
+            rows.forEach((rowCards, rIdx) => {
+                if (rIdx >= rows.length - 1) return;
+                const nextRowTrigger = rows[rIdx + 1][0];
+                const nextStackTop = cfg.baseTop + Math.min(rIdx + 1, cfg.maxOffsetSteps) * cfg.stepTop;
+
+                const tween = gsap.fromTo(
+                    rowCards,
+                    { scale: 1, filter: 'brightness(1)' },
+                    {
+                        scale: cfg.minScale,
+                        filter: 'brightness(0.65)',
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: nextRowTrigger,
+                            start: 'top 72%',
+                            end: () => 'top ' + (nextStackTop + 12) + 'px',
+                            scrub: 0.45,
+                            invalidateOnRefresh: true
+                        }
+                    }
+                );
+                projectStackTweens.push(tween);
+            });
+        }
+
+        window.rebuildProjectStackCards = rebuildProjectStackCards;
+        rebuildProjectStackCards();
+
+        let lastStackMode = window.innerWidth >= 992 ? 'desktop' : (window.innerWidth >= 768 ? 'tablet' : 'mobile');
+        let stackResizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(stackResizeTimer);
+            stackResizeTimer = setTimeout(() => {
+                const currentMode = window.innerWidth >= 992 ? 'desktop' : (window.innerWidth >= 768 ? 'tablet' : 'mobile');
+                if (currentMode !== lastStackMode || window.innerHeight <= 540) {
+                    lastStackMode = currentMode;
+                    rebuildProjectStackCards();
+                }
+                if (typeof ScrollTrigger !== 'undefined') {
+                    ScrollTrigger.refresh();
+                }
+            }, 150);
+        });
+
+        // H. Services & Project Cards Stagger
         const serviceItems = document.querySelectorAll('.services-style-one-item');
         if (serviceItems.length > 0 && typeof ScrollTrigger !== 'undefined') {
             gsap.from(serviceItems, {
@@ -491,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-// 10. Project Category Filtering
+    // 10. Project Category Filtering
     const filterButtons = document.querySelectorAll('.project-filter-nav .filter-btn');
     const projectItems = document.querySelectorAll('.project-item');
 
@@ -514,6 +705,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
 
+                if (typeof window.rebuildProjectStackCards === 'function') {
+                    window.rebuildProjectStackCards();
+                }
                 if (typeof ScrollTrigger !== 'undefined') {
                     ScrollTrigger.refresh();
                 }
@@ -542,20 +736,20 @@ document.addEventListener('DOMContentLoaded', () => {
                         const textSpan = btn.querySelector('.btn-copy-text');
                         if (textSpan) {
                             btn.innerHTML = hasIcon
-                                ? '<i class="fa-solid fa-check"></i> <span class="btn-copy-text">Copied!</span>'
+                                ? '<i class="fas fa-check"></i> <span class="btn-copy-text">Copied!</span>'
                                 : '<span class="btn-copy-text">Copied!</span>';
                         } else {
-                            btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                            btn.innerHTML = '<i class="fas fa-check"></i>';
                         }
                     } else {
                         btn.setAttribute('title', 'Failed to copy');
                         const textSpan = btn.querySelector('.btn-copy-text');
                         if (textSpan) {
                             btn.innerHTML = hasIcon
-                                ? '<i class="fa-solid fa-triangle-exclamation"></i> <span class="btn-copy-text">Failed</span>'
+                                ? '<i class="fas fa-exclamation-triangle"></i> <span class="btn-copy-text">Failed</span>'
                                 : '<span class="btn-copy-text">Failed</span>';
                         } else {
-                            btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                            btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
                         }
                     }
 
@@ -597,6 +791,299 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // 12. Interactive Falling & Throwable Tools Pills Playground (Matter.js)
+    function initToolsPhysicsPlayground() {
+        const stage = document.getElementById('toolsPhysicsStage');
+        if (!stage) return;
+
+        const pills = Array.from(stage.querySelectorAll('.tool-pill'));
+        if (!pills.length) return;
+
+        const replayBtn = document.getElementById('replayToolsPills');
+        const floorEl = stage.querySelector('.tools-ruled-floor');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReduced || typeof Matter === 'undefined') {
+            stage.classList.add('is-static');
+            pills.forEach(p => p.classList.add('is-ready'));
+            return;
+        }
+
+        const { Engine, Bodies, Body, Composite, Constraint } = Matter;
+        const engine = Engine.create({
+            gravity: { x: 0, y: 0.78 }
+        });
+
+        let W = stage.clientWidth || 320;
+        let H = stage.clientHeight || 280;
+        let floorH = floorEl ? floorEl.offsetHeight : 20;
+        let floorY = H - floorH;
+        const wallThick = 120;
+
+        let walls = [];
+        let pillItems = []; // { el, body, w, h }
+        let dropTimers = [];
+        let hasDropped = false;
+        let rafId = null;
+        let lastTime = performance.now();
+        let dragState = null;
+
+        function buildWalls() {
+            if (walls.length) {
+                Composite.remove(engine.world, walls);
+            }
+            W = stage.clientWidth || 320;
+            H = stage.clientHeight || 280;
+            floorH = floorEl ? floorEl.offsetHeight : 20;
+            floorY = H - floorH;
+
+            const wallOpts = { isStatic: true, friction: 0.45, restitution: 0.4 };
+            const floor = Bodies.rectangle(W / 2, floorY + wallThick / 2, W + 240, wallThick, wallOpts);
+            const ceiling = Bodies.rectangle(W / 2, -wallThick / 2, W + 240, wallThick, wallOpts);
+            const leftWall = Bodies.rectangle(-wallThick / 2, H / 2, wallThick, H * 3, wallOpts);
+            const rightWall = Bodies.rectangle(W + wallThick / 2, H / 2, wallThick, H * 3, wallOpts);
+
+            walls = [floor, ceiling, leftWall, rightWall];
+            Composite.add(engine.world, walls);
+        }
+
+        function createPillBody(el, x, y, angle) {
+            const w = Math.max(60, el.offsetWidth);
+            const h = Math.max(30, el.offsetHeight);
+            const body = Bodies.rectangle(x, y, w, h, {
+                chamfer: { radius: h / 2 },
+                restitution: 0.35,
+                friction: 0.36,
+                frictionAir: 0.024,
+                density: 0.0022
+            });
+            Body.setAngle(body, angle);
+            return { el, body, w, h };
+        }
+
+        function clearDropTimers() {
+            dropTimers.forEach(id => clearTimeout(id));
+            dropTimers = [];
+        }
+
+        function startLoop() {
+            if (rafId !== null) return;
+            lastTime = performance.now();
+            const tick = (now) => {
+                if (!document.hidden) {
+                    const dt = Math.min(now - lastTime, 32);
+                    Engine.update(engine, dt);
+                    for (let i = 0; i < pillItems.length; i++) {
+                        const item = pillItems[i];
+                        const x = item.body.position.x - item.w / 2;
+                        const y = item.body.position.y - item.h / 2;
+                        item.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${item.body.angle.toFixed(4)}rad)`;
+                    }
+                }
+                lastTime = now;
+                rafId = requestAnimationFrame(tick);
+            };
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function dropPills() {
+            clearDropTimers();
+            if (dragState) {
+                Composite.remove(engine.world, dragState.constraint);
+                dragState.pill.classList.remove('is-dragging');
+                dragState = null;
+            }
+
+            pillItems.forEach(item => Composite.remove(engine.world, item.body));
+            pillItems = [];
+            buildWalls();
+
+            const cols = W < 576 ? 3 : (W < 992 ? 4 : 6);
+            pills.forEach((el, idx) => {
+                el.classList.remove('is-ready');
+                const delay = idx * 65;
+                const timerId = setTimeout(() => {
+                    const w = Math.max(60, el.offsetWidth);
+                    const h = Math.max(30, el.offsetHeight);
+                    const col = idx % cols;
+                    const slotWidth = Math.max(40, (W - 24) / cols);
+                    const rawX = 12 + slotWidth * (col + 0.5) + (Math.random() - 0.5) * Math.min(28, slotWidth * 0.3);
+                    const x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, rawX));
+                    const y = h / 2 + 4;
+                    const angle = (Math.random() - 0.5) * 0.32;
+
+                    const item = createPillBody(el, x, y, angle);
+                    Body.setVelocity(item.body, {
+                        x: (Math.random() - 0.5) * 1.4,
+                        y: 0.8 + Math.random() * 0.7
+                    });
+                    Body.setAngularVelocity(item.body, (Math.random() - 0.5) * 0.025);
+
+                    Composite.add(engine.world, item.body);
+                    pillItems.push(item);
+                    el.classList.add('is-ready');
+                }, delay);
+                dropTimers.push(timerId);
+            });
+
+            startLoop();
+        }
+
+        function stageCoords(clientX, clientY) {
+            const rect = stage.getBoundingClientRect();
+            return {
+                x: Math.max(12, Math.min(W - 12, clientX - rect.left)),
+                y: Math.max(12, Math.min(floorY - 12, clientY - rect.top))
+            };
+        }
+
+        pills.forEach(pill => {
+            pill.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                const item = pillItems.find(p => p.el === pill);
+                if (!item) return;
+
+                e.preventDefault();
+                if (pill.setPointerCapture) {
+                    try { pill.setPointerCapture(e.pointerId); } catch (_) { }
+                }
+
+                const pt = stageCoords(e.clientX, e.clientY);
+                const dx = pt.x - item.body.position.x;
+                const dy = pt.y - item.body.position.y;
+                const cos = Math.cos(-item.body.angle);
+                const sin = Math.sin(-item.body.angle);
+                const localPt = {
+                    x: dx * cos - dy * sin,
+                    y: dx * sin + dy * cos
+                };
+
+                const constraint = Constraint.create({
+                    pointA: { x: pt.x, y: pt.y },
+                    bodyB: item.body,
+                    pointB: localPt,
+                    stiffness: 0.24,
+                    damping: 0.14,
+                    length: 0
+                });
+
+                Composite.add(engine.world, constraint);
+                pill.classList.add('is-dragging');
+                dragState = {
+                    pill,
+                    body: item.body,
+                    pointerId: e.pointerId,
+                    constraint,
+                    samples: [{ x: pt.x, y: pt.y, t: performance.now() }]
+                };
+            });
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!dragState || e.pointerId !== dragState.pointerId) return;
+            const pt = stageCoords(e.clientX, e.clientY);
+            dragState.constraint.pointA.x = pt.x;
+            dragState.constraint.pointA.y = pt.y;
+
+            const now = performance.now();
+            dragState.samples.push({ x: pt.x, y: pt.y, t: now });
+            while (dragState.samples.length > 2 && now - dragState.samples[0].t > 85) {
+                dragState.samples.shift();
+            }
+        });
+
+        function releaseDraggedPill(e) {
+            if (!dragState || e.pointerId !== dragState.pointerId) return;
+            Composite.remove(engine.world, dragState.constraint);
+
+            const samples = dragState.samples;
+            if (samples.length >= 2) {
+                const first = samples[0];
+                const last = samples[samples.length - 1];
+                const dtMs = Math.max(12, last.t - first.t);
+                const rawVx = ((last.x - first.x) / dtMs) * 16.67;
+                const rawVy = ((last.y - first.y) / dtMs) * 16.67;
+                const maxSpeed = 24;
+                const vx = Math.max(-maxSpeed, Math.min(maxSpeed, rawVx));
+                const vy = Math.max(-maxSpeed, Math.min(maxSpeed, rawVy));
+                Body.setVelocity(dragState.body, { x: vx, y: vy });
+            }
+
+            dragState.pill.classList.remove('is-dragging');
+            dragState = null;
+        }
+
+        window.addEventListener('pointerup', releaseDraggedPill);
+        window.addEventListener('pointercancel', releaseDraggedPill);
+
+        if (replayBtn) {
+            replayBtn.addEventListener('click', () => {
+                hasDropped = true;
+                dropPills();
+            });
+        }
+
+        let resizeTimer = null;
+        let prevWidth = stage.clientWidth;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (!hasDropped) return;
+                const newWidth = stage.clientWidth;
+                if (Math.abs(newWidth - prevWidth) < 4) return;
+                prevWidth = newWidth;
+
+                buildWalls();
+                const updated = [];
+                pillItems.forEach(item => {
+                    const clampedX = Math.max(item.w / 2 + 6, Math.min(W - item.w / 2 - 6, item.body.position.x));
+                    const clampedY = Math.max(item.h / 2 + 4, Math.min(floorY - item.h / 2 - 2, item.body.position.y));
+                    const angle = item.body.angle;
+                    Composite.remove(engine.world, item.body);
+                    const fresh = createPillBody(item.el, clampedX, clampedY, angle);
+                    Composite.add(engine.world, fresh.body);
+                    updated.push(fresh);
+                });
+                pillItems = updated;
+            }, 160);
+        });
+
+        function triggerDropOnCenter() {
+            if (hasDropped) return;
+            const rect = stage.getBoundingClientRect();
+            const stageCenter = rect.top + rect.height / 2;
+            if (rect.height > 0 && stageCenter <= window.innerHeight * 0.62 && rect.bottom > 60) {
+                hasDropped = true;
+                window.removeEventListener('scroll', triggerDropOnCenter);
+                if (observer) observer.disconnect();
+                dropPills();
+            }
+        }
+
+        let observer = null;
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasDropped) {
+                        hasDropped = true;
+                        window.removeEventListener('scroll', triggerDropOnCenter);
+                        observer.disconnect();
+                        dropPills();
+                    }
+                });
+            }, {
+                rootMargin: '-24% 0px -24% 0px',
+                threshold: 0.2
+            });
+            observer.observe(stage);
+        }
+
+        window.addEventListener('scroll', triggerDropOnCenter, { passive: true });
+        triggerDropOnCenter();
+    }
+
+    initToolsPhysicsPlayground();
 
     // Initialize GSAP
     if (typeof gsap !== 'undefined') {

@@ -14,19 +14,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mohammed Maideen | Frontend Developer Portfolio</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon" />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
-    <!-- Icons: FontAwesome & ValidThemes Icons -->
+    <link rel="preload" as="image" href="assets/img/loader.jpg" />
+    <!-- Local Fonts (Urbanist & Playfair Display) -->
+    <link rel="stylesheet" href="assets/vendor/fonts.css" />
+    <!-- Icons: FontAwesome & ValidThemes Icons (Local) -->
     <link rel="stylesheet" href="_next/static/immutable/chunks/0kqlfwpgici5h.css" />
     <link rel="stylesheet" href="_next/static/immutable/chunks/14yhj7sj51-vr.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <!-- Bootstrap 5 CSS & Swiper CSS -->
+    <!-- Bootstrap 5 CSS & Swiper CSS (Local) -->
     <link rel="stylesheet" href="_next/static/immutable/chunks/2qw5kvkdvobi_.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="_next/static/immutable/chunks/3x_wpgxqiyibu.css" />
     <!-- Rynox Theme Core CSS -->
     <link rel="stylesheet" href="_next/static/immutable/chunks/2l5o73dfwbn7-.css" />
@@ -37,28 +32,9 @@
 </head>
 
 <body class="bg-dark text-light">
-    <!-- Preloader -->
+    <!-- Preloader (Small to Fullscreen 5s Intro) -->
     <div id="preloader">
-        <div class="rynox-loader-inner">
-            <div class="rynox-loader">
-                <span class="rynox-loader-item">
-                </span>
-                <span class="rynox-loader-item">
-                </span>
-                <span class="rynox-loader-item">
-                </span>
-                <span class="rynox-loader-item">
-                </span>
-                <span class="rynox-loader-item">
-                </span>
-                <span class="rynox-loader-item">
-                </span>
-                <span class="rynox-loader-item">
-                </span>
-                <span class="rynox-loader-item">
-                </span>
-            </div>
-        </div>
+        <img src="assets/img/loader.jpg" alt="Mohammed Maideen" class="preloader-fullscreen-img" />
     </div>
     <!-- Side Backdrop Overlay -->
     <div class="side-backdrop-overlay">
@@ -80,7 +56,7 @@
                         </div>
                         <button type="button" class="btn-copy-email navbar-copy-btn" aria-label="Copy email address"
                             title="Copy email address" data-email="mohammedmaideen1020@gmail.com">
-                            <i class="fa-regular fa-copy"></i>
+                            <i class="far fa-copy"></i>
                             <span class="btn-copy-text">COPY</span>
                         </button>
                     </div>
@@ -256,8 +232,8 @@
             </div>
         </div>
     </div>
-    <div class="text-mov-shape bg-gray">
-        <div class="text-move-area relative overflow-hidden bg-gradient text-light">
+    <!-- <div class="text-mov-shape bg-gray">
+        <div class="text-move-area relative overflow-hidden text-light">
             <div class="brand-style-one">
                 <div class="container-fill">
                     <div class="row">
@@ -293,7 +269,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
     <div id="about" class="about-style-one-area default-padding text-scroll-items">
         <div class="container">
             <div class="row">
@@ -303,11 +279,7 @@
                         <div class="icon about-author-thumb">
                             <div class="about-img-frame">
                                 <img alt="Mohammed Maideen - Frontend Developer" loading="lazy" width="681"
-                                    height="1024" decoding="async" src="assets/img/about/maideen.jpg" />
-                                <div class="about-badge-floating">
-                                    <div class="badge-dot-live"></div>
-                                    <span>Available for Hire</span>
-                                </div>
+                                    height="1024" decoding="async" src="assets/img/about/me (3).png" />
                             </div>
                         </div>
                         <!-- Center: About Content -->
@@ -316,7 +288,7 @@
                             <h2 class="about-hero-title">Transforming Ideas &amp; Designs into <br /> High-Performing
                                 Web Experiences</h2>
                             <p class="about-bio-text">
-                                Over the past 3+ years, I have successfully built and delivered <strong>14+ production
+                                Over the past 3+ years, I have successfully built and delivered <strong>15+ production
                                     web projects</strong> across diverse domains — ranging from dynamic web applications
                                 like a <strong>Restaurant POS System</strong> and sports club portals to high-converting
                                 <strong>Shopify e-commerce stores</strong> (Darling Masala, Z Store, Kama Baan) and
@@ -362,13 +334,75 @@
                                 </li>
                                 <li class="stat-counter-card">
                                     <div class="js-counter">
-                                        <span class="counter-number count-number" data-count="14">14</span><span
+                                        <span class="counter-number count-number" data-count="15">15</span><span
                                             class="stat-plus">+</span>
                                     </div>
                                     <h2>Projects Completed</h2>
                                 </li>
                             </ul>
                         </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Interactive Falling Tools & Tech Stack Pills -->
+            <div class="tools-playground-block" id="toolsPlayground">
+                <div class="tools-playground-header">
+                    <div class="tools-playground-label">
+                        <span class="sub-title mb-0">TOOLS &amp; TECHNOLOGIES I LEARNED</span>
+                    </div>
+                    <!-- <div class="tools-playground-controls">
+                        <span class="tools-drag-hint">
+                            <i class="fas fa-hand-pointer"></i> Drag &amp; throw pills
+                        </span>
+                        <button type="button" class="tools-replay-btn" id="replayToolsPills"
+                            aria-label="Replay falling pills" title="Drop pills again">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div> -->
+                </div>
+                <div class="tools-physics-stage" id="toolsPhysicsStage">
+                    <div class="tool-pill tool-pill--dark-lime" data-pill="react">
+                        <i class="fab fa-react"></i><span>React.js</span>
+                    </div>
+                    <div class="tool-pill tool-pill--bright-lime" data-pill="javascript">
+                        <i class="fab fa-js"></i><span>JavaScript</span>
+                    </div>
+                    <div class="tool-pill tool-pill--dark-lime" data-pill="html5">
+                        <i class="fab fa-html5"></i><span>HTML5</span>
+                    </div>
+                    <div class="tool-pill tool-pill--bright-lime" data-pill="css3">
+                        <i class="fab fa-css3-alt"></i><span>CSS3</span>
+                    </div>
+                    <div class="tool-pill tool-pill--dark-lime" data-pill="tailwind">
+                        <i class="fas fa-wind"></i><span>Tailwind CSS</span>
+                    </div>
+                    <div class="tool-pill tool-pill--bright-lime" data-pill="bootstrap">
+                        <i class="fab fa-bootstrap"></i><span>Bootstrap 5</span>
+                    </div>
+                    <div class="tool-pill tool-pill--dark-lime" data-pill="redux">
+                        <i class="fas fa-project-diagram"></i><span>Redux</span>
+                    </div>
+                    <div class="tool-pill tool-pill--bright-lime" data-pill="shopify">
+                        <i class="fab fa-shopify"></i><span>Shopify Liquid</span>
+                    </div>
+                    <div class="tool-pill tool-pill--dark-lime" data-pill="rest-api">
+                        <i class="fas fa-plug"></i><span>REST APIs</span>
+                    </div>
+                    <div class="tool-pill tool-pill--bright-lime" data-pill="figma">
+                        <i class="fab fa-figma"></i><span>Figma</span>
+                    </div>
+                    <div class="tool-pill tool-pill--dark-lime" data-pill="github">
+                        <i class="fab fa-github"></i><span>Git &amp; GitHub</span>
+                    </div>
+                    <div class="tool-pill tool-pill--bright-lime" data-pill="php">
+                        <i class="fab fa-php"></i><span>PHP</span>
+                    </div>
+                    <div class="tools-ruled-floor" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
                     </div>
                 </div>
             </div>
@@ -566,7 +600,7 @@
                                 <h2>
                                     <a href="https://alrizq.vercel.app/" target="_blank"
                                         rel="noopener noreferrer">Restaurant POS <i
-                                            class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                            class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://alrizq.vercel.app/" target="_blank"
@@ -591,7 +625,7 @@
                                 <h2>
                                     <a href="https://vishakaherbs.com/" target="_blank"
                                         rel="noopener noreferrer">Vishaka Herbs <i
-                                            class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                            class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://vishakaherbs.com/" target="_blank"
@@ -616,7 +650,7 @@
                                 <h2>
                                     <a href="https://mastergolfclub.com/" target="_blank"
                                         rel="noopener noreferrer">Master Golf Club <i
-                                            class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                            class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://mastergolfclub.com/" target="_blank"
@@ -640,7 +674,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="https://stiqsit.com/" target="_blank" rel="noopener noreferrer">Stiqsit <i
-                                            class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                            class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://stiqsit.com/" target="_blank"
@@ -665,7 +699,7 @@
                                 <h2>
                                     <a href="https://darlingmasala.com/" target="_blank"
                                         rel="noopener noreferrer">Darling Masala <i
-                                            class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                            class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://darlingmasala.com/" target="_blank"
@@ -689,7 +723,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="https://zstore.in/" target="_blank" rel="noopener noreferrer">Z Store (Z
-                                        Talc) <i class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                        Talc) <i class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://zstore.in/" target="_blank" rel="noopener noreferrer">Shopify
@@ -713,7 +747,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="https://jingagold.com/" target="_blank" rel="noopener noreferrer">Jinga
-                                        Gold <i class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                        Gold <i class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://jingagold.com/" target="_blank"
@@ -737,7 +771,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="http://kamabaan.com/" target="_blank" rel="noopener noreferrer">Kama Baan
-                                        <i class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                        <i class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="http://kamabaan.com/" target="_blank" rel="noopener noreferrer">Shopify
@@ -761,7 +795,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="https://aimac.io/" target="_blank" rel="noopener noreferrer">AIMAC <i
-                                            class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                            class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://aimac.io/" target="_blank" rel="noopener noreferrer">HTML5</a>
@@ -787,7 +821,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="https://faithtech.com.my/" target="_blank" rel="noopener noreferrer">Faith
-                                        Tech <i class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                        Tech <i class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://faithtech.com.my/" target="_blank"
@@ -814,7 +848,7 @@
                                 <h2>
                                     <a href="https://lajix.com/sac-vasanth/" target="_blank"
                                         rel="noopener noreferrer">SAC Vasanth <i
-                                            class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                            class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://lajix.com/sac-vasanth/" target="_blank"
@@ -839,22 +873,22 @@
                         <div class="portfolio-style-one">
                             <div class="info">
                                 <h2>
-                                    <a href="https://lajix.com/reeha" target="_blank" rel="noopener noreferrer">Reeha
-                                        Herbals <i class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                    <a href="https://reehaa.in" target="_blank" rel="noopener noreferrer">Reeha
+                                        Herbals <i class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
-                                    <li><a href="https://lajix.com/reeha" target="_blank"
+                                    <li><a href="https://reehaa.in" target="_blank"
                                             rel="noopener noreferrer">HTML5</a></li>
-                                    <li><a href="https://lajix.com/reeha" target="_blank"
+                                    <li><a href="https://reehaa.in" target="_blank"
                                             rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="https://lajix.com/reeha" target="_blank"
+                                    <li><a href="https://reehaa.in" target="_blank"
                                             rel="noopener noreferrer">Bootstrap</a></li>
-                                    <li><a href="https://lajix.com/reeha" target="_blank"
+                                    <li><a href="https://reehaa.in" target="_blank"
                                             rel="noopener noreferrer">JavaScript</a></li>
                                 </ul>
                             </div>
                             <div class="thumb">
-                                <a href="https://lajix.com/reeha" target="_blank" rel="noopener noreferrer">
+                                <a href="https://reehaa.in" target="_blank" rel="noopener noreferrer">
                                     <img alt="Reeha Herbals" loading="lazy" width="800" height="750" decoding="async"
                                         src="assets/img/projects/reehaa-herbals.jpg" />
                                 </a>
@@ -866,7 +900,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="https://royalstay.org/" target="_blank" rel="noopener noreferrer">Royal
-                                        Stay <i class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                        Stay <i class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="https://royalstay.org/" target="_blank"
@@ -892,7 +926,7 @@
                             <div class="info">
                                 <h2>
                                     <a href="http://yugasarees.com/" target="_blank" rel="noopener noreferrer">Yuga
-                                        Sarees <i class="fas fa-arrow-up-right-from-square ms-2"></i></a>
+                                        Sarees <i class="fas fa-external-link-alt ms-2"></i></a>
                                 </h2>
                                 <ul class="tags">
                                     <li><a href="http://yugasarees.com/" target="_blank"
@@ -942,7 +976,7 @@
                                     Available for Immediate Hire
                                 </span>
                                 <span style="color: #94a3b8; font-size: 13px;">
-                                    <i class="fas fa-location-dot me-1" style="color: var(--color-primary);"></i> Tamil
+                                    <i class="fas fa-map-marker-alt me-1" style="color: var(--color-primary);"></i> Tamil
                                     Nadu, India • Remote Worldwide
                                 </span>
                             </div>
@@ -963,7 +997,7 @@
                                 <button type="button" class="btn-copy-email footer-copy-btn" id="copyEmailBtn"
                                     aria-label="Copy email address" title="Copy email address"
                                     data-email="mohammedmaideen1020@gmail.com">
-                                    <i class="fa-regular fa-copy"></i>
+                                    <i class="far fa-copy"></i>
                                     <span class="btn-copy-text">COPY</span>
                                 </button>
                             </div>
@@ -1012,14 +1046,16 @@
     <button class="scroll-top-btn floating-scroll-top" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
-    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll, Swiper, Matter.js (Local) -->
+    <script src="assets/vendor/gsap.min.js">
     </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+    <script src="assets/vendor/ScrollTrigger.min.js">
     </script>
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js">
+    <script src="assets/vendor/lenis.min.js">
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+    <script src="assets/vendor/swiper-bundle.min.js">
+    </script>
+    <script src="assets/vendor/matter.min.js">
     </script>
     <script src="script.js">
     </script>

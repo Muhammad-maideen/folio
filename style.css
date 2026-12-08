@@ -46,6 +46,7 @@ body {
     background-color: var(--color-dark);
     color: #e2e8f0;
     overflow-x: hidden;
+    overflow-x: clip;
 }
 
 h1,
@@ -58,26 +59,52 @@ h6 {
 }
 
 /* ==========================================================================
-   Preloader
+   Preloader (Scroll-Triggered Smooth GSAP Zoom Intro)
    ========================================================================== */
 #preloader {
     position: fixed;
     top: 0;
     left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #0c0d10;
-    z-index: 999999;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    z-index: 9999999;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    cursor: pointer;
 }
 
 #preloader.loaded {
-    opacity: 0;
-    visibility: hidden;
     pointer-events: none;
+}
+
+.preloader-fullscreen-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    margin: 0;
+    padding: 0;
+    transform-origin: center center !important;
+    transform: translate(-50%, -50%) scale(0.24);
+    will-change: transform, opacity;
 }
 
 /* ==========================================================================
@@ -517,6 +544,12 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     width: 100%;
 }
 
+.text-move-area {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    /* transform: rotate(-2.07deg); */
+}
+
 .text-move-item {
     font-size: clamp(54px, 13vw, 175px) !important;
     font-weight: 900 !important;
@@ -566,11 +599,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     width: 100% !important;
     height: 100% !important;
     min-height: 0 !important;
-    border-radius: 20px !important;
     overflow: hidden !important;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    background: #141518 !important;
 }
 
 .about-author-thumb .about-img-frame img {
@@ -583,7 +612,6 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     object-fit: cover !important;
     object-position: center top !important;
     display: block !important;
-    border-radius: 20px !important;
     transition: transform 0.5s ease;
 }
 
@@ -619,10 +647,13 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 @keyframes livePulse {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 1;
         transform: scale(1);
     }
+
     50% {
         opacity: 0.4;
         transform: scale(0.85);
@@ -814,10 +845,252 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 /* ==========================================================================
+   About Section - Interactive Falling & Throwable Tools Pills
+   ========================================================================== */
+#about.about-style-one-area {
+    padding-bottom: 50px !important;
+}
+
+.tools-playground-block {
+    margin-top: 46px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tools-playground-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.tools-playground-label .sub-title {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    color: var(--color-primary) !important;
+}
+
+.tools-playground-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tools-drag-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tools-drag-hint i {
+    color: var(--color-primary);
+    font-size: 11px;
+}
+
+.tools-replay-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.tools-replay-btn:hover {
+    background: rgba(193, 242, 77, 0.14);
+    border-color: var(--color-primary);
+    transform: rotate(90deg);
+}
+
+.tools-physics-stage {
+    position: relative;
+    width: 100%;
+    height: 285px;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.tools-ruled-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.tools-ruled-floor span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.tool-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 29px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    opacity: 0;
+    transition: box-shadow 0.25s ease, opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tool-pill.is-ready {
+    opacity: 1;
+}
+
+.tool-pill.is-dragging {
+    cursor: grabbing;
+    z-index: 25;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(193, 242, 77, 0.35);
+}
+
+.tool-pill--bright-lime {
+    background: linear-gradient(135deg, #c1f24d 0%, #9dd41f 100%);
+    color: #10140a;
+}
+
+.tool-pill--dark-lime {
+    background: linear-gradient(135deg, #86b319 0%, #6f9910 100%);
+    color: #0b0f05;
+}
+
+.tool-pill i {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* Static Fallback (Reduced Motion or No Physics) */
+.tools-physics-stage.is-static {
+    height: auto !important;
+    min-height: 130px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 8px 34px;
+}
+
+.tools-physics-stage.is-static .tool-pill {
+    position: relative;
+    top: auto;
+    left: auto;
+    opacity: 1;
+    cursor: default;
+    transform: none !important;
+}
+
+@media (max-width: 991px) {
+    .tools-physics-stage {
+        height: 270px;
+    }
+
+    .tool-pill {
+        padding: 10px 18px;
+        font-size: 13.5px;
+        gap: 8px;
+    }
+
+    .tool-pill i {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    #about.about-style-one-area {
+        padding-bottom: 36px !important;
+    }
+
+    .tools-playground-block {
+        margin-top: 34px;
+        padding-top: 22px;
+    }
+
+    .tools-physics-stage {
+        height: 255px;
+    }
+
+    .tools-ruled-floor {
+        height: 16px;
+    }
+
+    .tool-pill {
+        padding: 8px 14px;
+        font-size: 12.5px;
+        gap: 7px;
+    }
+
+    .tool-pill i {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 575px) {
+    .tools-physics-stage {
+        height: 245px;
+    }
+
+    .tool-pill {
+        padding: 7px 12px;
+        font-size: 11.5px;
+        gap: 6px;
+    }
+
+    .tool-pill i {
+        font-size: 13.5px;
+    }
+
+    .tools-drag-hint {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+}
+
+/* ==========================================================================
    Text Reveal Fill on Scroll (.text-scroll-animation)
    ========================================================================== */
 .text-scroll-animation .text {
-    background-image: 
+    background-image:
         linear-gradient(to right, #ffffff, #ffffff),
         linear-gradient(to right, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22));
     background-size: 0% 100%, 100% 100%;
@@ -838,7 +1111,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 .timeline-tags-text .text {
-    background-image: 
+    background-image:
         linear-gradient(to right, var(--color-primary), var(--color-primary)),
         linear-gradient(to right, rgba(205, 254, 125, 0.28), rgba(205, 254, 125, 0.28));
     background-size: 0% 100%, 100% 100%;
@@ -859,7 +1132,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 .timeline-sub-heading .text {
-    background-image: 
+    background-image:
         linear-gradient(to right, #ffffff, #ffffff),
         linear-gradient(to right, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25));
     background-size: 0% 100%, 100% 100%;
@@ -873,7 +1146,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 .timeline-sub-desc .text {
-    background-image: 
+    background-image:
         linear-gradient(to right, #ffffff, #ffffff),
         linear-gradient(to right, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22));
     background-size: 0% 100%, 100% 100%;
@@ -904,9 +1177,11 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 /* ==========================================================================
    Title Sticky & Travel Animation ("Latest Work" Behind Cards)
    ========================================================================== */
-.title-sticky-wrapper {
+.title-sticky-wrapper,
+#projects.project-style-one-area.overflow-hidden {
     position: relative;
-    overflow: hidden;
+    overflow: hidden !important;
+    overflow: clip !important;
     isolation: isolate;
 }
 
@@ -975,7 +1250,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 .portfolio-style-one:hover {
     transform: translateY(-8px);
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 25px rgba(193, 242, 77, 0.2);
-    }
+}
 
 .portfolio-style-one .thumb {
     position: relative;
@@ -1537,6 +1812,10 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     border-color: var(--white) !important;
 }
 
+.bg-dark #preloader {
+    background-color: #101417 !important;
+}
+
 .bg-dark .btn-style-one.border-white:hover .icon {
     background: var(--color-primary) !important;
     border-color: var(--color-primary) !important;
@@ -1694,6 +1973,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 @media (max-width: 767px) {
+
     #projects.project-style-one-area,
     .project-style-one-area.projects-section-padding {
         padding-top: 45px !important;
@@ -1702,7 +1982,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 .title-container,
-.title-sticky-wrapper > .container:first-of-type {
+.title-sticky-wrapper>.container:first-of-type {
     margin-bottom: 0 !important;
 }
 
@@ -1764,9 +2044,13 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     }
 }
 
-/* Portfolio Items Container */
+/* Portfolio Items Container & Sticky Stacking Deck */
 .portfolio-style-one-items {
     margin-top: 10px !important;
+}
+
+.portfolio-style-one-items .row {
+    --bs-gutter-y: 2.75rem;
 }
 
 /* 2 Cards in a Row - Perfect Alignment & Normalized Spacing */
@@ -1780,14 +2064,14 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     padding: 22px !important;
     position: relative !important;
     overflow: hidden !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.55), 0 14px 36px rgba(0, 0, 0, 0.45) !important;
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
 }
 
 .portfolio-style-one:hover {
     transform: translateY(-6px) !important;
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(193, 242, 77, 0.12) !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(193, 242, 77, 0.12) !important;
 }
 
 .portfolio-style-one .info {
@@ -1863,7 +2147,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     color: #ffffff !important;
 }
 
-/* Thumbnails */
+/* Thumbnails & Sticky Card Stack */
 .portfolio-style-one .thumb {
     position: relative !important;
     overflow: hidden !important;
@@ -1880,6 +2164,11 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     height: 100% !important;
     overflow: hidden !important;
     border-radius: 12px !important;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.portfolio-style-one:hover .thumb a {
+    transform: scale(1.04) !important;
 }
 
 .portfolio-style-one .thumb img {
@@ -1889,19 +2178,36 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     object-position: center top !important;
     display: block !important;
     border-radius: 12px !important;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.portfolio-style-one:hover .thumb img {
-    transform: scale(1.04) !important;
 }
 
 .project-item {
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    position: sticky !important;
+    top: var(--stack-top, 92px);
+    z-index: var(--stack-z, 10);
+    opacity: 1 !important;
+    transform-origin: center top;
+    will-change: transform, filter;
 }
 
 .project-item.filter-hidden {
     display: none !important;
+}
+
+@media (max-height: 540px), (prefers-reduced-motion: reduce) {
+    .project-item {
+        position: relative !important;
+        top: auto !important;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .portfolio-style-one:hover {
+        transform: none !important;
+    }
+
+    .portfolio-style-one:hover .thumb a {
+        transform: none !important;
+    }
 }
 
 /* ==========================================================================
@@ -1913,8 +2219,8 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 
 #projects.project-style-one-area,
 .project-style-one-area.projects-section-padding {
-    padding-top: 20px !important;
-    padding-bottom: 70px !important;
+    padding-top: 28px !important;
+    padding-bottom: 95px !important;
 }
 
 @media (max-width: 767px) {
@@ -1924,13 +2230,13 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 
     #projects.project-style-one-area,
     .project-style-one-area.projects-section-padding {
-        padding-top: 15px !important;
-        padding-bottom: 45px !important;
+        padding-top: 20px !important;
+        padding-bottom: 65px !important;
     }
 }
 
 .title-container,
-.title-sticky-wrapper > .container:first-of-type {
+.title-sticky-wrapper>.container:first-of-type {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     padding-top: 0 !important;
@@ -2260,6 +2566,7 @@ button.nav-social-btn:hover span,
 html,
 body {
     overflow-x: hidden !important;
+    overflow-x: clip !important;
     max-width: 100vw !important;
     width: 100% !important;
 }
@@ -2271,6 +2578,7 @@ img {
 
 /* Tablet & Mobile (< 991px) */
 @media (max-width: 991px) {
+
     /* Navbar Container & Alignment */
     nav.navbar .container {
         display: flex !important;
@@ -2479,6 +2787,7 @@ img {
 
 /* Mobile Screens (< 767px) */
 @media (max-width: 767px) {
+
     /* Hide floating scroll to top button on mobile (footer circular button handles this) */
     .floating-scroll-top {
         display: none !important;
@@ -2558,13 +2867,17 @@ img {
     }
 
     /* Project Cards */
+    .portfolio-style-one-items .row {
+        --bs-gutter-y: 2rem;
+    }
+
     .portfolio-style-one {
-        padding: 18px !important;
+        padding: 16px !important;
         border-radius: 14px !important;
     }
 
     .portfolio-style-one .info {
-        padding: 4px 2px 14px !important;
+        padding: 4px 2px 12px !important;
     }
 
     .portfolio-style-one .info h2 {
@@ -2573,13 +2886,22 @@ img {
         margin-bottom: 8px !important;
     }
 
+    .portfolio-style-one .thumb {
+        aspect-ratio: 16 / 10 !important;
+        margin-top: 10px !important;
+    }
+
     .portfolio-style-one .tags {
         gap: 6px !important;
     }
 
+    .portfolio-style-one .tags li {
+        padding: 3px 9px !important;
+    }
+
     .portfolio-style-one .tags li a {
         font-size: 11px !important;
-        padding: 3px 10px !important;
+        padding: 0 !important;
     }
 
     /* Marquee Banner */
@@ -2594,6 +2916,7 @@ img {
 
 /* Small Phones (< 575px) */
 @media (max-width: 575px) {
+
     /* Navbar Compact Icons (Exact Square Squircles) */
     .navbar .attr-right .nav-social-btn span,
     .nav-social-btn span {
