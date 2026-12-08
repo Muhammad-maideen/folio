@@ -1728,7 +1728,7 @@ p {
 
 .banner-style-one-area p.quotes:after {
     content: "";
-    background: url(../_next/static/immutable/media/arrow-head.0mzlefi2oyc_7.png) 100% 0 no-repeat;
+    background: url(../assets/vendor/static/media/arrow-head.0mzlefi2oyc_7.png) 100% 0 no-repeat;
     width: 30px;
     height: 30px;
     position: absolute;
@@ -3893,7 +3893,7 @@ ul.list-style-four li p {
 
 .text-move-conetnt .item:after {
     content: "";
-    background: url(../_next/static/immutable/media/2.3p50xpkgi3iiq.png) 100%/contain no-repeat;
+    background: url(../assets/vendor/static/media/2.3p50xpkgi3iiq.png) 100%/contain no-repeat;
     width: 50px;
     height: 50px;
     margin-top: 7px;
@@ -5821,7 +5821,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: italic;
     font-weight: 100 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/56fc909d35b00b0c-s.2siq4jbf_hd_z.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/56fc909d35b00b0c-s.2siq4jbf_hd_z.woff2)format("woff2");
     unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -5830,7 +5830,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: italic;
     font-weight: 100 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/136604918eb5b233-s.p.3dvz2v0pax4dg.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/136604918eb5b233-s.p.3dvz2v0pax4dg.woff2)format("woff2");
     unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -5839,7 +5839,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/2421d155e98c9717-s.0hcch4vdjytm3.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/2421d155e98c9717-s.0hcch4vdjytm3.woff2)format("woff2");
     unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -5848,7 +5848,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/5c8bbc89ca099f34-s.p.2d479lx_51mgt.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/5c8bbc89ca099f34-s.p.2d479lx_51mgt.woff2)format("woff2");
     unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -5874,7 +5874,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: italic;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/35161b7740c25d33-s.3db0z0l2qmrmc.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/35161b7740c25d33-s.3db0z0l2qmrmc.woff2)format("woff2");
     unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
 }
 
@@ -5883,7 +5883,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: italic;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/391e53907fa6d8ec-s.0uzdxrcy6_2v0.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/391e53907fa6d8ec-s.0uzdxrcy6_2v0.woff2)format("woff2");
     unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
 }
 
@@ -5892,7 +5892,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: italic;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/ae8872c8a32e309c-s.2gucyqm69382k.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/ae8872c8a32e309c-s.2gucyqm69382k.woff2)format("woff2");
     unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -5901,7 +5901,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: italic;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/70e3db2de7f94926-s.p.43n2qzmbjskyp.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/70e3db2de7f94926-s.p.43n2qzmbjskyp.woff2)format("woff2");
     unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -5910,7 +5910,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: normal;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/65c558afe41e89d6-s.013x9cty0dvbp.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/65c558afe41e89d6-s.013x9cty0dvbp.woff2)format("woff2");
     unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
 }
 
@@ -5919,7 +5919,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: normal;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/14e23f9b59180572-s.054a9rxhye2rx.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/14e23f9b59180572-s.054a9rxhye2rx.woff2)format("woff2");
     unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
 }
 
@@ -5928,7 +5928,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: normal;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/b49b0d9b851e4899-s.12c_00cnxx2oq.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/b49b0d9b851e4899-s.12c_00cnxx2oq.woff2)format("woff2");
     unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -5937,7 +5937,7 @@ footer .f-item.link li a:hover, .bg-dark footer .f-item.link li a:hover {
     font-style: normal;
     font-weight: 400 900;
     font-display: swap;
-    src: url(../_next/static/immutable/media/2a65768255d6b625-s.p.2r-cuu_7locvx.woff2)format("woff2");
+    src: url(../assets/vendor/static/media/2a65768255d6b625-s.p.2r-cuu_7locvx.woff2)format("woff2");
     unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 

@@ -1368,7 +1368,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
     margin-top: 0 !important;
     width: clamp(26px, 2.8vw, 36px);
     height: clamp(26px, 2.8vw, 36px);
-    background: url("_next/static/immutable/media/2.3p50xpkgi3iiq.png") center center / contain no-repeat;
+    background: url("assets/vendor/static/media/2.3p50xpkgi3iiq.png") center center / contain no-repeat;
     filter: brightness(0);
     flex-shrink: 0;
 }
