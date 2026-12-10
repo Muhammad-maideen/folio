@@ -89,7 +89,6 @@
                     <li><a href="#about">About Me</a></li>
                     <li><a href="#services">Skills &amp; Services</a></li>
                     <li><a href="#experience">Education &amp; Experience</a></li>
-                    <li><a href="#projects-showcase">Projects Showcase</a></li>
                     <li><a href="#projects">Featured Projects</a></li>
                     <li><a href="#contact">Contact Me</a></li>
                 </ul>
@@ -584,96 +583,6 @@
             </div>
         </div>
     </div>
-    <section id="projects-showcase" class="projects-showcase-area bg-gray">
-        <div class="showcase-ambient-glow" aria-hidden="true"></div>
-
-        <div class="container">
-            <div class="showcase-header row align-items-end justify-content-between g-3">
-                <div class="col-lg-8">
-                    <div class="showcase-eyebrow-row">
-                        <span class="sub-title showcase-eyebrow">FEATURED CASE STUDY</span>
-                        <span class="showcase-case-pill">
-                            <i class="fas fa-layer-group" aria-hidden="true"></i> 5-Screen Interactive Flow
-                        </span>
-                    </div>
-                    <h2 class="showcase-main-title">Al-Riz Biriyani — Online Ordering &amp; Kitchen Showcase</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="showcase-pin-wrapper" id="showcasePinWrapper">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <!-- Centered col-lg-8 Dual-Device (Desktop Browser + Synced Mobile Preview) GSAP Stage -->
-                    <div class="col-12 col-lg-8 showcase-browser-col">
-                        <div class="showcase-devices-stage">
-                            <div class="showcase-browser-frame" id="showcaseBrowserFrame">
-                                <div class="showcase-browser-bar">
-                                    <div class="browser-dots" aria-hidden="true">
-                                        <span></span><span></span><span></span>
-                                    </div>
-                                    <div class="browser-url" id="showcaseUrl">alrizbiriyani.com/home</div>
-                                    <div class="browser-bar-actions">
-                                        <button type="button" class="browser-expand-btn" id="showcaseExpandBtn"
-                                            aria-label="Inspect full layout" title="Inspect full layout">
-                                            <i class="fas fa-expand-alt"></i>
-                                            <span>Full View</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="showcase-viewport" id="showcaseViewport">
-                                    <div class="showcase-slide is-active" data-slide="0">
-                                        <img src="assets/img/showcase/alriz-home.jpg" alt="Al-Riz Biriyani Home Layout"
-                                            class="showcase-img" loading="eager" />
-                                    </div>
-                                    <div class="showcase-slide" data-slide="1">
-                                        <img src="assets/img/showcase/alriz-about.jpg" alt="The House of Al-Riz About Layout"
-                                            class="showcase-img" loading="eager" />
-                                    </div>
-                                    <div class="showcase-slide" data-slide="2">
-                                        <img src="assets/img/showcase/alriz-menu.jpg" alt="Al-Riz Our Kitchen Menu Layout"
-                                            class="showcase-img" loading="eager" />
-                                    </div>
-                                    <div class="showcase-slide" data-slide="3">
-                                        <img src="assets/img/showcase/alriz-orders.jpg" alt="Al-Riz Book Orders Layout"
-                                            class="showcase-img" loading="eager" />
-                                    </div>
-                                    <div class="showcase-slide" data-slide="4">
-                                        <img src="assets/img/showcase/alriz-contact.jpg"
-                                            alt="Reach Al-Riz Contact &amp; Bulk Orders Layout" class="showcase-img"
-                                            loading="eager" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Synced Mobile Responsive Device Mockup (Desktop & Tablet Stage) -->
-                            <div class="showcase-phone-frame" id="showcasePhoneFrame" aria-hidden="true">
-                                <div class="phone-notch"><span></span></div>
-                                <div class="phone-viewport" id="showcasePhoneViewport">
-                                    <div class="phone-slide is-active" data-phone-slide="0">
-                                        <img src="assets/img/showcase/alriz-home.jpg" alt="" class="phone-screen-img" loading="eager" />
-                                    </div>
-                                    <div class="phone-slide" data-phone-slide="1">
-                                        <img src="assets/img/showcase/alriz-about.jpg" alt="" class="phone-screen-img" loading="eager" />
-                                    </div>
-                                    <div class="phone-slide" data-phone-slide="2">
-                                        <img src="assets/img/showcase/alriz-menu.jpg" alt="" class="phone-screen-img" loading="eager" />
-                                    </div>
-                                    <div class="phone-slide" data-phone-slide="3">
-                                        <img src="assets/img/showcase/alriz-orders.jpg" alt="" class="phone-screen-img" loading="eager" />
-                                    </div>
-                                    <div class="phone-slide" data-phone-slide="4">
-                                        <img src="assets/img/showcase/alriz-contact.jpg" alt="" class="phone-screen-img" loading="eager" />
-                                    </div>
-                                </div>
-                                <div class="phone-home-bar"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
     <div id="projects"
         class="project-style-one-area overflow-hidden title-sticky-wrapper bg-gray projects-section-padding">
         <div class="container title-container">
@@ -1211,39 +1120,12 @@
                         <a href="#about">About</a>
                         <a href="#services">Skills</a>
                         <a href="#experience">Experience</a>
-                        <a href="#projects-showcase">Showcase</a>
                         <a href="#projects">Projects</a>
                     </nav>
                 </div>
             </div>
         </div>
     </footer>
-    <!-- Showcase Full-Layout Lightbox Modal -->
-    <div class="showcase-lightbox-backdrop" id="showcaseLightbox" aria-hidden="true" role="dialog" aria-modal="true"
-        aria-labelledby="lightboxTitle">
-        <div class="showcase-lightbox-dialog">
-            <div class="showcase-lightbox-header">
-                <div class="lightbox-meta">
-                    <span class="showcase-step-counter" id="lightboxCounter">01 / 05</span>
-                    <h4 id="lightboxTitle">Biryani Brings Back Memories</h4>
-                </div>
-                <div class="lightbox-controls">
-                    <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Previous layout">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Next layout">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                    <button type="button" class="lightbox-close-btn" id="lightboxClose" aria-label="Close layout preview">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="showcase-lightbox-body" id="lightboxBody">
-                <img src="assets/img/showcase/alriz-home.jpg" alt="Full Layout Preview" id="lightboxImg" />
-            </div>
-        </div>
-    </div>
     <!-- Floating Scroll to Top Button -->
     <button class="scroll-top-btn floating-scroll-top" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>

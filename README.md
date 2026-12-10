@@ -36,11 +36,11 @@ Open [index.html](file:///c:/Users/maide/OneDrive/Desktop/folio/index.html) dire
 folio/
 ├── index.html                  # Main portfolio single-page application
 ├── style.css                   # Custom theme styles & responsive enhancements
-├── script.js                   # Interactive JS engine (preloader, menu, showcase, physics, filters)
+├── script.js                   # Interactive JS engine (preloader, menu, physics, filters, contact)
 ├── robots.txt                  # Search engine crawler directives
 ├── favicon.ico                 # Site favicon
 ├── assets/
-│   ├── img/                    # Images, icons, project previews, showcase screens
+│   ├── img/                    # Images, icons, project previews
 │   ├── vendor/                 # Local GSAP, ScrollTrigger, Lenis, Matter.js, fonts & CSS chunks
 │   └── video/                  # Media assets
 ├── style/                      # Base theme styles
@@ -57,6 +57,5 @@ folio/
   - Scroll/click-triggered preloader intro with reduced-motion support.
   - Sticky header navigation with copy-email pill and slide-out offcanvas menu drawer.
   - Interactive Matter.js physics tech-stack pills with drag-and-throw & replay controls.
-  - Dual-device (desktop + mobile) GSAP ScrollTrigger case study showcase for Al-Riz Biriyani with full-view lightbox modal.
   - Filterable 14-project portfolio grid with sticky stacking cards.
-  - Quick inquiry contact form, clipboard email copy, and floating scroll-to-top button.
+  - Recruiter interview invitation form (Gmail SMTP), clipboard email copy, and floating scroll-to-top button.
