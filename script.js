@@ -1,5 +1,5 @@
 /**
- * Rynox Portfolio - Interactive JavaScript Engine & GSAP Animations
+ * Mohammed Maideen Portfolio - Interactive JavaScript Engine & GSAP Animations
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -132,9 +132,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: false });
 
-        // 3. Arrow Down / PageDown / Space key
+        // 3. Arrow Down / PageDown / Space / Enter key
         window.addEventListener('keydown', (e) => {
-            if (!preloaderHidden && ['ArrowDown', 'PageDown', ' '].includes(e.key)) {
+            if (!preloaderHidden && ['ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
                 e.preventDefault();
                 triggerZoomIntro();
             }
@@ -143,12 +143,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // 4. Click / tap anywhere as instant trigger
         preloader.addEventListener('click', triggerZoomIntro);
 
-        // 5. Gentle fallback after 7 seconds if no scroll occurs
+        // 5. Instant dismiss for reduced motion, or gentle fallback after 2.5 seconds
+        const prefersReducedPreloader = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         setTimeout(() => {
             if (!isZooming) {
                 triggerZoomIntro();
             }
-        }, 7000);
+        }, prefersReducedPreloader ? 150 : 2500);
     }
 
     // 3. Sticky Navbar & Scroll-to-Top Button
@@ -195,19 +196,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const sideMenuBtns = document.querySelectorAll('.side-menu a, .side-menu-trigger');
     const closeSideBtns = document.querySelectorAll('.close-side, .side-backdrop-overlay');
     const sideBackdrop = document.querySelector('.side-backdrop-overlay');
+    let lastSideTrigger = null;
 
     function openSideMenu(e) {
         if (e) e.preventDefault();
-        if (sideDrawer) sideDrawer.classList.add('on');
+        lastSideTrigger = e && e.currentTarget ? e.currentTarget : document.activeElement;
+        if (sideDrawer) {
+            sideDrawer.classList.add('on');
+            sideDrawer.setAttribute('aria-hidden', 'false');
+        }
         if (sideBackdrop) sideBackdrop.classList.add('active');
+        sideMenuBtns.forEach(btn => btn.setAttribute('aria-expanded', 'true'));
         document.body.style.overflow = 'hidden';
+        const closeBtn = sideDrawer ? sideDrawer.querySelector('.close-side') : null;
+        if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
     }
 
-    function closeSideMenu(e) {
+    function closeSideMenu(e, restoreFocus = false) {
         if (e) e.preventDefault();
-        if (sideDrawer) sideDrawer.classList.remove('on');
+        const wasOpen = sideDrawer && sideDrawer.classList.contains('on');
+        if (sideDrawer) {
+            sideDrawer.classList.remove('on');
+            sideDrawer.setAttribute('aria-hidden', 'true');
+        }
         if (sideBackdrop) sideBackdrop.classList.remove('active');
-        document.body.style.overflow = '';
+        sideMenuBtns.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+        if (wasOpen) {
+            document.body.style.overflow = '';
+            if (restoreFocus && lastSideTrigger && typeof lastSideTrigger.focus === 'function') {
+                lastSideTrigger.focus();
+            }
+        }
     }
 
     sideMenuBtns.forEach(btn => {
@@ -215,14 +234,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     closeSideBtns.forEach(btn => {
-        btn.addEventListener('click', closeSideMenu);
+        btn.addEventListener('click', (e) => closeSideMenu(e, true));
     });
 
     // Close side drawer when clicking internal anchor links
     document.querySelectorAll('.side a[href^="#"], .navbar a[href^="#"]').forEach(link => {
         link.addEventListener('click', (e) => {
             const targetId = link.getAttribute('href');
-            closeSideMenu();
+            closeSideMenu(null, false);
             if (targetId && targetId !== '#') {
                 const targetEl = document.querySelector(targetId);
                 if (targetEl) {
@@ -237,96 +256,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Escape key closes modals and side drawer
+    // Escape key closes side drawer if open
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeSideMenu();
-            closeVideoModal();
+        if (e.key === 'Escape' && sideDrawer && sideDrawer.classList.contains('on')) {
+            closeSideMenu(null, true);
         }
     });
-
-    // 5. Video Modal Popup
-    const videoModal = document.querySelector('.video-modal-backdrop');
-    const modalVideo = document.getElementById('modalVideo');
-    const videoTriggers = document.querySelectorAll('.popup-youtube, .video-play-trigger');
-    const closeVideoBtn = document.querySelector('.video-modal-close');
-
-    function openVideoModal(e) {
-        if (e) e.preventDefault();
-        if (videoModal && modalVideo) {
-            videoModal.classList.add('active');
-            modalVideo.currentTime = 0;
-            modalVideo.play().catch(() => { });
-            document.body.style.overflow = 'hidden';
-        }
-    }
-
-    function closeVideoModal(e) {
-        if (e) e.preventDefault();
-        if (videoModal && modalVideo) {
-            modalVideo.pause();
-            videoModal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    }
-
-    videoTriggers.forEach(btn => {
-        btn.addEventListener('click', openVideoModal);
-    });
-
-    if (closeVideoBtn) {
-        closeVideoBtn.addEventListener('click', closeVideoModal);
-    }
-
-    if (videoModal) {
-        videoModal.addEventListener('click', (e) => {
-            if (e.target === videoModal) {
-                closeVideoModal();
-            }
-        });
-    }
-
-    // 6. Testimonial Swiper Slider
-    function initTestimonialSwiper() {
-        if (typeof Swiper !== 'undefined') {
-            const carousel = document.querySelector('.testimonial-one-carousel');
-            if (carousel) {
-                new Swiper(carousel, {
-                    slidesPerView: 1,
-                    spaceBetween: 30,
-                    loop: true,
-                    grabCursor: true,
-                    autoplay: {
-                        delay: 5000,
-                        disableOnInteraction: false,
-                        pauseOnMouseEnter: true,
-                    },
-                    pagination: {
-                        el: '.swiper-pagination',
-                        clickable: true,
-                    },
-                    breakpoints: {
-                        768: {
-                            slidesPerView: 1,
-                            spaceBetween: 30,
-                        },
-                        992: {
-                            slidesPerView: 2,
-                            spaceBetween: 40,
-                        }
-                    }
-                });
-            }
-        }
-    }
-    initTestimonialSwiper();
-
-    // 7. Hero Autoplay Video Reassurance
-    const heroVideo = document.querySelector('.banner-style-one-area video');
-    if (heroVideo) {
-        heroVideo.muted = true;
-        heroVideo.play().catch(() => { });
-    }
 
     // 8. Number Counter Animation on Viewport
     const counters = document.querySelectorAll('.count-number, .stat-value');
@@ -410,21 +345,13 @@ document.addEventListener('DOMContentLoaded', () => {
             delay: 0.2
         });
 
-        gsap.from('.banner-style-one-area p, .banner-style-one-area .video-card', {
+        gsap.from('.banner-style-one-area p', {
             opacity: 0,
             y: 30,
             duration: 1,
             stagger: 0.15,
             ease: 'power2.out',
             delay: 0.5
-        });
-
-        gsap.from('.banner-style-one-area video', {
-            opacity: 0,
-            scale: 0.94,
-            duration: 1.3,
-            ease: 'power2.out',
-            delay: 0.6
         });
 
         // B. Giant "MAIDEEN" Text Scrub Reveal on Scroll
@@ -446,7 +373,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // C. Paragraph Text Reveal Fill on Scroll
         const scrollTexts = document.querySelectorAll('.text-scroll-animation .text');
-        if (scrollTexts.length > 0 && typeof ScrollTrigger !== 'undefined') {
+        const prefersReducedText = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (scrollTexts.length > 0 && typeof ScrollTrigger !== 'undefined' && !prefersReducedText) {
             scrollTexts.forEach(txt => {
                 gsap.fromTo(txt,
                     {
@@ -463,6 +391,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }
                 );
+            });
+        } else if (scrollTexts.length > 0) {
+            scrollTexts.forEach(txt => {
+                txt.style.backgroundSize = '100% 100%, 100% 100%';
             });
         }
 
@@ -508,6 +440,664 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
+
+        // F0. PROJECTS - Al-Riz Biriyani Multi-Screen GSAP Scroll Showcase
+        function initAlRizShowcaseAnimations() {
+            const showcaseSection = document.getElementById('projects-showcase');
+            const pinWrapper = document.getElementById('showcasePinWrapper');
+            const viewport = document.getElementById('showcaseViewport');
+            if (!showcaseSection || !pinWrapper || !viewport || typeof ScrollTrigger === 'undefined') return;
+
+            const SHOWCASE_SCREENS = [
+                {
+                    counter: '01 / 05',
+                    badge: 'Home Layout',
+                    title: 'Biryani Brings Back Memories',
+                    url: 'alrizbiriyani.com/home',
+                    imgSrc: 'assets/img/showcase/alriz-home.jpg',
+                    desc: 'Hero dum biriyani showcase, House Specials 5-column visual strip, angled dish gallery, and Signature Platters with quick add & customize actions.'
+                },
+                {
+                    counter: '02 / 05',
+                    badge: 'About Layout',
+                    title: 'The House of Al-Riz',
+                    url: 'alrizbiriyani.com/about',
+                    imgSrc: 'assets/img/showcase/alriz-about.jpg',
+                    desc: 'Kitchen craft storytelling with dry-roasted spice visuals, batch timings, and Pollachi’s Favourites interactive dish carousel.'
+                },
+                {
+                    counter: '03 / 05',
+                    badge: 'Menu Layout',
+                    title: 'Our Kitchen Menu — Flavours That Stay With You',
+                    url: 'alrizbiriyani.com/menu',
+                    imgSrc: 'assets/img/showcase/alriz-menu.jpg',
+                    desc: 'Interactive flip menu book preview paired with highlight cards for Chicken Biryani, Tawa Parotta, Crispy Chicken 65, and Clay-Pot Phirni.'
+                },
+                {
+                    counter: '04 / 05',
+                    badge: 'Book Orders Layout',
+                    title: 'Category-Wise Order Booking',
+                    url: 'alrizbiriyani.com/book-orders',
+                    imgSrc: 'assets/img/showcase/alriz-orders.jpg',
+                    desc: 'Searchable 6-category ordering flow (Biriyani, Parotta & Kothu, 65 Chilly & Chukka, Gravy, Dosa/Idly/Appam, Egg Specials) with live cart.'
+                },
+                {
+                    counter: '05 / 05',
+                    badge: 'Contact Layout',
+                    title: 'Reach Al-Riz — Party & Bulk Orders',
+                    url: 'alrizbiriyani.com/contact',
+                    imgSrc: 'assets/img/showcase/alriz-contact.jpg',
+                    desc: 'Pollachi location details, direct order helpline, dum batch hours, and instant Party & Bulk Orders inquiry form.'
+                }
+            ];
+
+            const counterEl = document.getElementById('showcaseCounter');
+            const badgeEl = document.getElementById('showcaseBadge');
+            const titleEl = document.getElementById('showcaseTitle');
+            const descEl = document.getElementById('showcaseDesc');
+            const narrativeBox = document.getElementById('showcaseNarrativeBox');
+            const urlEl = document.getElementById('showcaseUrl');
+            const progressEl = document.getElementById('showcaseProgressFill');
+            const browserFrame = document.getElementById('showcaseBrowserFrame');
+            const phoneFrame = document.getElementById('showcasePhoneFrame');
+            const phoneViewport = document.getElementById('showcasePhoneViewport');
+
+            const slides = Array.from(viewport.querySelectorAll('.showcase-slide'));
+            const phoneSlides = phoneViewport ? Array.from(phoneViewport.querySelectorAll('.phone-slide')) : [];
+            const tabs = Array.from(showcaseSection.querySelectorAll('.showcase-tab'));
+            const bentoCards = Array.from(showcaseSection.querySelectorAll('.showcase-bento-card'));
+            const expandBtn = document.getElementById('showcaseExpandBtn');
+            const inspectBtns = Array.from(showcaseSection.querySelectorAll('.bento-inspect-btn'));
+
+            // Lightbox elements
+            const lightbox = document.getElementById('showcaseLightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            const lightboxBody = document.getElementById('lightboxBody');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
+            const lightboxClose = document.getElementById('lightboxClose');
+
+            let currentIdx = -1;
+            let lightboxIdx = 0;
+            let autoPanTween = null;
+            let desktopTimeline = null;
+            let desktopSegmentProgress = [];
+            let refreshTimer = null;
+
+            function getMaxPan(img, container) {
+                if (!img || !container) return 0;
+                return Math.max(0, img.offsetHeight - container.clientHeight);
+            }
+
+            function stopAutoPan() {
+                if (autoPanTween) {
+                    autoPanTween.kill();
+                    autoPanTween = null;
+                }
+            }
+
+            function syncTextAndControls(idx, animateText = false) {
+                if (idx < 0 || idx >= SHOWCASE_SCREENS.length) return;
+                if (idx === currentIdx) return;
+
+                currentIdx = idx;
+                const data = SHOWCASE_SCREENS[idx];
+
+                if (counterEl) counterEl.textContent = data.counter;
+                if (badgeEl) badgeEl.textContent = data.badge;
+                if (titleEl) titleEl.textContent = data.title;
+                if (descEl) descEl.textContent = data.desc;
+                if (urlEl) urlEl.textContent = data.url;
+
+                if (animateText && narrativeBox && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    gsap.fromTo(
+                        narrativeBox,
+                        { y: 10, opacity: 0.35 },
+                        { y: 0, opacity: 1, duration: 0.32, ease: 'power2.out', overwrite: 'auto' }
+                    );
+                }
+
+                tabs.forEach((tab, i) => {
+                    const active = i === idx;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+
+                bentoCards.forEach((card, i) => {
+                    card.classList.toggle('is-active', i === idx);
+                });
+            }
+
+            function setShowcaseUI(idx, options = {}) {
+                const { animateSlide = false, startAutoPan = false } = options;
+                if (idx < 0 || idx >= SHOWCASE_SCREENS.length) return;
+
+                const changed = idx !== currentIdx;
+                syncTextAndControls(idx, changed && animateSlide);
+
+                if (changed) {
+                    slides.forEach((slide, i) => {
+                        const active = i === idx;
+                        slide.classList.toggle('is-active', active);
+                        if (animateSlide) {
+                            if (active) {
+                                gsap.fromTo(
+                                    slide,
+                                    { opacity: 0, clipPath: 'inset(10% 0% 0% 0%)', y: 18, scale: 1.02 },
+                                    { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', y: 0, scale: 1, duration: 0.45, ease: 'power3.out', overwrite: 'auto' }
+                                );
+                            } else {
+                                gsap.to(slide, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+                            }
+                        } else {
+                            gsap.set(slide, { opacity: active ? 1 : 0, clipPath: 'inset(0% 0% 0% 0%)', y: 0, scale: 1 });
+                        }
+                    });
+
+                    phoneSlides.forEach((pSlide, i) => {
+                        const active = i === idx;
+                        pSlide.classList.toggle('is-active', active);
+                        gsap.set(pSlide, { opacity: active ? 1 : 0 });
+                    });
+                }
+
+                if (startAutoPan) {
+                    stopAutoPan();
+                    const activeSlide = slides[idx];
+                    const img = activeSlide ? activeSlide.querySelector('.showcase-img') : null;
+                    slides.forEach((s, i) => {
+                        if (i !== idx) {
+                            const otherImg = s.querySelector('.showcase-img');
+                            if (otherImg) gsap.set(otherImg, { y: 0, scale: 1 });
+                        }
+                    });
+                    if (img) {
+                        gsap.set(img, { y: 0, scale: 1 });
+                        const maxPan = getMaxPan(img, viewport);
+                        if (maxPan > 32) {
+                            autoPanTween = gsap.to(img, {
+                                y: -maxPan,
+                                duration: Math.min(6, Math.max(2.6, maxPan / 120)),
+                                ease: 'sine.inOut',
+                                repeat: -1,
+                                yoyo: true,
+                                delay: 0.35
+                            });
+                        } else {
+                            autoPanTween = gsap.to(img, {
+                                scale: 1.07,
+                                y: -maxPan,
+                                duration: 4.2,
+                                ease: 'sine.inOut',
+                                repeat: -1,
+                                yoyo: true,
+                                delay: 0.35
+                            });
+                        }
+                    }
+                }
+            }
+
+            // Initial UI state
+            setShowcaseUI(0, { animateSlide: false, startAutoPan: window.innerWidth < 992 });
+
+            // Recompute ScrollTrigger whenever any showcase image finishes decoding
+            showcaseSection.querySelectorAll('img').forEach(img => {
+                if (!img.complete) {
+                    img.addEventListener('load', () => {
+                        clearTimeout(refreshTimer);
+                        refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 80);
+                    }, { once: true });
+                }
+            });
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!reducedMotion) {
+                const mmShowcase = gsap.matchMedia();
+
+                // Desktop (>= 992px): Pinned Dual-Device Scrubbed GSAP Timeline across all 5 screens
+                mmShowcase.add('(min-width: 992px)', () => {
+                    stopAutoPan();
+                    desktopSegmentProgress = [];
+
+                    slides.forEach((s, i) => {
+                        s.classList.toggle('is-active', i === 0);
+                        gsap.set(s, {
+                            opacity: i === 0 ? 1 : 0,
+                            clipPath: 'inset(0% 0% 0% 0%)',
+                            y: 0,
+                            scale: 1,
+                            zIndex: i === 0 ? 2 : 1
+                        });
+                        const img = s.querySelector('.showcase-img');
+                        if (img) gsap.set(img, { y: 0, scale: 1 });
+                    });
+
+                    phoneSlides.forEach((ps, i) => {
+                        ps.classList.toggle('is-active', i === 0);
+                        gsap.set(ps, { opacity: i === 0 ? 1 : 0, y: 0, scale: 1, zIndex: i === 0 ? 2 : 1 });
+                        const pImg = ps.querySelector('.phone-screen-img');
+                        if (pImg) gsap.set(pImg, { y: 0, scale: 1 });
+                    });
+
+                    const headerReveal = gsap.from('.showcase-header > div', {
+                        opacity: 0,
+                        y: 32,
+                        duration: 0.8,
+                        stagger: 0.12,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: showcaseSection,
+                            start: 'top 82%',
+                            once: true
+                        }
+                    });
+
+                    currentIdx = -1;
+                    syncTextAndControls(0, false);
+
+                    const total = SHOWCASE_SCREENS.length;
+                    const transitionDur = 0.36;
+                    const panDur = 0.9;
+
+                    desktopTimeline = gsap.timeline();
+
+                    const segmentStarts = [];
+                    for (let i = 0; i < total; i++) {
+                        const segStart = desktopTimeline.duration();
+                        segmentStarts.push(segStart);
+
+                        const slide = slides[i];
+                        const img = slide ? slide.querySelector('.showcase-img') : null;
+                        const pSlide = phoneSlides[i];
+                        const pImg = pSlide ? pSlide.querySelector('.phone-screen-img') : null;
+
+                        if (i > 0 && slide) {
+                            const prevSlide = slides[i - 1];
+                            const prevPhone = phoneSlides[i - 1];
+
+                            desktopTimeline.set(slide, { zIndex: 3 }, segStart);
+                            desktopTimeline.fromTo(
+                                slide,
+                                { opacity: 0, clipPath: 'inset(14% 0% 0% 0%)', y: 24, scale: 1.03 },
+                                { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', y: 0, scale: 1, duration: transitionDur, ease: 'power2.out' },
+                                segStart
+                            );
+                            if (prevSlide) {
+                                desktopTimeline.to(
+                                    prevSlide,
+                                    { opacity: 0, scale: 0.96, duration: transitionDur, ease: 'power2.out' },
+                                    segStart
+                                );
+                                desktopTimeline.set(prevSlide, { zIndex: 1 }, segStart + transitionDur);
+                            }
+
+                            if (pSlide) {
+                                desktopTimeline.set(pSlide, { zIndex: 3 }, segStart);
+                                desktopTimeline.fromTo(
+                                    pSlide,
+                                    { opacity: 0, y: 18, scale: 1.05 },
+                                    { opacity: 1, y: 0, scale: 1, duration: transitionDur, ease: 'power2.out' },
+                                    segStart
+                                );
+                            }
+                            if (prevPhone) {
+                                desktopTimeline.to(
+                                    prevPhone,
+                                    { opacity: 0, y: -12, duration: transitionDur * 0.85, ease: 'power2.out' },
+                                    segStart
+                                );
+                                desktopTimeline.set(prevPhone, { zIndex: 1 }, segStart + transitionDur);
+                            }
+                        }
+
+                        const panStart = i === 0 ? segStart : segStart + transitionDur * 0.7;
+
+                        if (img) {
+                            desktopTimeline.to(
+                                img,
+                                {
+                                    y: () => -getMaxPan(img, viewport),
+                                    scale: () => (getMaxPan(img, viewport) < 40 ? 1.08 : 1),
+                                    duration: panDur,
+                                    ease: 'none'
+                                },
+                                panStart
+                            );
+                        }
+
+                        if (pImg && phoneViewport) {
+                            desktopTimeline.to(
+                                pImg,
+                                {
+                                    y: () => -getMaxPan(pImg, phoneViewport),
+                                    scale: () => (getMaxPan(pImg, phoneViewport) < 40 ? 1.08 : 1),
+                                    duration: panDur,
+                                    ease: 'none'
+                                },
+                                panStart
+                            );
+                        }
+
+                        // Small breathing pause at the end of each screen
+                        desktopTimeline.to({}, { duration: 0.14 });
+                    }
+
+                    const totalDur = desktopTimeline.duration() || 1;
+                    desktopSegmentProgress = segmentStarts.map((t, i) => ({
+                        start: i === 0 ? 0 : Math.min(0.95, t / totalDur),
+                        focus: Math.min(0.98, (t + (i === 0 ? 0.15 : transitionDur + 0.08)) / totalDur)
+                    }));
+
+                    // Subtle depth parallax on floating phone mockup during the full pin
+                    if (phoneFrame) {
+                        desktopTimeline.fromTo(
+                            phoneFrame,
+                            { y: 14, rotateY: -6 },
+                            { y: -16, rotateY: 2, duration: totalDur, ease: 'none' },
+                            0
+                        );
+                    }
+
+                    ScrollTrigger.create({
+                        animation: desktopTimeline,
+                        trigger: pinWrapper,
+                        start: 'top top+=74',
+                        end: '+=3000',
+                        pin: true,
+                        pinSpacing: true,
+                        scrub: 0.85,
+                        anticipatePin: 1,
+                        invalidateOnRefresh: true,
+                        onUpdate: (self) => {
+                            const p = Math.max(0, Math.min(0.9999, self.progress));
+                            if (progressEl) {
+                                progressEl.style.width = `${12 + p * 88}%`;
+                            }
+                            let activeIdx = 0;
+                            for (let i = desktopSegmentProgress.length - 1; i >= 0; i--) {
+                                if (p >= desktopSegmentProgress[i].start) {
+                                    activeIdx = i;
+                                    break;
+                                }
+                            }
+                            syncTextAndControls(activeIdx, true);
+                            slides.forEach((s, i) => s.classList.toggle('is-active', i === activeIdx));
+                            phoneSlides.forEach((ps, i) => ps.classList.toggle('is-active', i === activeIdx));
+                        }
+                    });
+
+                    // Bento 5-Card Grid Staggered 3D Entrance + Scroll-Pan
+                    const bentoEntrance = gsap.from(bentoCards, {
+                        opacity: 0,
+                        y: 44,
+                        rotateX: 8,
+                        scale: 0.95,
+                        duration: 0.8,
+                        stagger: 0.09,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: '#showcaseBentoGrid',
+                            start: 'top 85%',
+                            once: true
+                        }
+                    });
+
+                    const bentoPans = [];
+                    bentoCards.forEach(card => {
+                        const thumb = card.querySelector('.bento-thumb');
+                        const img = card.querySelector('.bento-thumb img');
+                        if (thumb && img) {
+                            const panTween = gsap.fromTo(
+                                img,
+                                { y: 0, scale: 1 },
+                                {
+                                    y: () => -getMaxPan(img, thumb) * 0.65,
+                                    scale: () => (getMaxPan(img, thumb) < 25 ? 1.06 : 1),
+                                    ease: 'none',
+                                    scrollTrigger: {
+                                        trigger: '#showcaseBentoGrid',
+                                        start: 'top bottom',
+                                        end: 'bottom top',
+                                        scrub: 0.8,
+                                        invalidateOnRefresh: true
+                                    }
+                                }
+                            );
+                            bentoPans.push(panTween);
+                        }
+                    });
+
+                    return () => {
+                        headerReveal.kill();
+                        if (desktopTimeline) {
+                            if (desktopTimeline.scrollTrigger) desktopTimeline.scrollTrigger.kill();
+                            desktopTimeline.kill();
+                            desktopTimeline = null;
+                        }
+                        bentoEntrance.kill();
+                        bentoPans.forEach(t => {
+                            if (t.scrollTrigger) t.scrollTrigger.kill();
+                            t.kill();
+                        });
+                        if (phoneFrame) gsap.set(phoneFrame, { clearProps: 'transform' });
+                        if (browserFrame) gsap.set(browserFrame, { clearProps: 'transform' });
+                        slides.forEach(s => {
+                            gsap.set(s, { clearProps: 'transform,opacity,clipPath,zIndex' });
+                            const img = s.querySelector('.showcase-img');
+                            if (img) gsap.set(img, { clearProps: 'transform' });
+                        });
+                        phoneSlides.forEach(ps => {
+                            gsap.set(ps, { clearProps: 'transform,opacity,zIndex' });
+                            const pImg = ps.querySelector('.phone-screen-img');
+                            if (pImg) gsap.set(pImg, { clearProps: 'transform' });
+                        });
+                        bentoCards.forEach(c => {
+                            gsap.set(c, { clearProps: 'transform,opacity' });
+                            const img = c.querySelector('.bento-thumb img');
+                            if (img) gsap.set(img, { clearProps: 'transform' });
+                        });
+                    };
+                });
+
+                // Tablet & Mobile (< 992px): Responsive GSAP Card Reveal + Scrubbed Inner Pan + Scroll-Synced Progress
+                mmShowcase.add('(max-width: 991px)', () => {
+                    const activeStartIdx = Math.max(0, currentIdx);
+                    if (progressEl) {
+                        progressEl.style.width = `${((activeStartIdx + 1) / SHOWCASE_SCREENS.length) * 100}%`;
+                    }
+                    setShowcaseUI(activeStartIdx, { animateSlide: false, startAutoPan: true });
+
+                    const mobileTweens = [];
+                    const mobileHeader = gsap.from('.showcase-header > div', {
+                        opacity: 0,
+                        y: 24,
+                        duration: 0.65,
+                        stagger: 0.1,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: showcaseSection,
+                            start: 'top 86%',
+                            once: true
+                        }
+                    });
+                    mobileTweens.push(mobileHeader);
+
+                    bentoCards.forEach((card, idx) => {
+                        const reveal = gsap.from(card, {
+                            opacity: 0,
+                            y: 34,
+                            scale: 0.96,
+                            duration: 0.65,
+                            delay: (idx % 2) * 0.08,
+                            ease: 'power2.out',
+                            scrollTrigger: {
+                                trigger: card,
+                                start: 'top 88%',
+                                once: true
+                            }
+                        });
+                        mobileTweens.push(reveal);
+
+                        const thumb = card.querySelector('.bento-thumb');
+                        const img = card.querySelector('.bento-thumb img');
+                        if (thumb && img) {
+                            const pan = gsap.fromTo(
+                                img,
+                                { y: 0, scale: 1 },
+                                {
+                                    y: () => -getMaxPan(img, thumb) * 0.72,
+                                    scale: () => (getMaxPan(img, thumb) < 25 ? 1.07 : 1),
+                                    ease: 'none',
+                                    scrollTrigger: {
+                                        trigger: card,
+                                        start: 'top bottom',
+                                        end: 'bottom top',
+                                        scrub: 0.65,
+                                        invalidateOnRefresh: true
+                                    }
+                                }
+                            );
+                            mobileTweens.push(pan);
+                        }
+
+                        const syncTrigger = ScrollTrigger.create({
+                            trigger: card,
+                            start: 'top 62%',
+                            end: 'bottom 38%',
+                            onEnter: () => {
+                                if (progressEl) {
+                                    progressEl.style.width = `${((idx + 1) / SHOWCASE_SCREENS.length) * 100}%`;
+                                }
+                                setShowcaseUI(idx, { animateSlide: true, startAutoPan: true });
+                            },
+                            onEnterBack: () => {
+                                if (progressEl) {
+                                    progressEl.style.width = `${((idx + 1) / SHOWCASE_SCREENS.length) * 100}%`;
+                                }
+                                setShowcaseUI(idx, { animateSlide: true, startAutoPan: true });
+                            }
+                        });
+                        mobileTweens.push(syncTrigger);
+                    });
+
+                    return () => {
+                        stopAutoPan();
+                        mobileTweens.forEach(item => {
+                            if (item.scrollTrigger) item.scrollTrigger.kill();
+                            item.kill();
+                        });
+                        bentoCards.forEach(c => {
+                            gsap.set(c, { clearProps: 'transform,opacity' });
+                            const img = c.querySelector('.bento-thumb img');
+                            if (img) gsap.set(img, { clearProps: 'transform' });
+                        });
+                    };
+                });
+            }
+
+            // Click handlers for Tabs & Bento Cards
+            function handleScreenSelect(idx) {
+                if (window.innerWidth >= 992 && desktopTimeline && desktopTimeline.scrollTrigger) {
+                    const st = desktopTimeline.scrollTrigger;
+                    const seg = desktopSegmentProgress[idx] || { focus: idx / SHOWCASE_SCREENS.length };
+                    const targetScroll = st.start + (st.end - st.start) * seg.focus;
+                    if (lenis) {
+                        lenis.scrollTo(targetScroll, { duration: 1.0 });
+                    } else {
+                        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+                    }
+                } else {
+                    if (progressEl) {
+                        progressEl.style.width = `${((idx + 1) / SHOWCASE_SCREENS.length) * 100}%`;
+                    }
+                    setShowcaseUI(idx, { animateSlide: !reducedMotion, startAutoPan: !reducedMotion });
+                    if (lenis) {
+                        lenis.scrollTo(pinWrapper, { offset: -75, duration: 0.8 });
+                    } else {
+                        pinWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            }
+
+            tabs.forEach((tab, idx) => {
+                tab.addEventListener('click', () => handleScreenSelect(idx));
+            });
+
+            bentoCards.forEach((card, idx) => {
+                card.addEventListener('click', () => handleScreenSelect(idx));
+            });
+
+            // Lightbox Full-Layout Inspector Controls
+            function renderLightbox(idx) {
+                lightboxIdx = (idx + SHOWCASE_SCREENS.length) % SHOWCASE_SCREENS.length;
+                const data = SHOWCASE_SCREENS[lightboxIdx];
+                if (lightboxImg) {
+                    lightboxImg.src = data.imgSrc;
+                    lightboxImg.alt = data.title;
+                }
+                if (lightboxTitle) lightboxTitle.textContent = `${data.badge} — ${data.title}`;
+                if (lightboxCounter) lightboxCounter.textContent = data.counter;
+                if (lightboxBody) lightboxBody.scrollTop = 0;
+            }
+
+            let lastLightboxTrigger = null;
+
+            function openLightbox(idx) {
+                if (!lightbox) return;
+                lastLightboxTrigger = document.activeElement;
+                renderLightbox(typeof idx === 'number' ? idx : Math.max(0, currentIdx));
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                if (lenis) lenis.stop();
+                if (lightboxClose && typeof lightboxClose.focus === 'function') lightboxClose.focus();
+            }
+
+            function closeLightbox() {
+                if (!lightbox || !lightbox.classList.contains('active')) return;
+                lightbox.classList.remove('active');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if (lenis) lenis.start();
+                if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+                    lastLightboxTrigger.focus();
+                }
+            }
+
+            if (expandBtn) {
+                expandBtn.addEventListener('click', () => openLightbox(Math.max(0, currentIdx)));
+            }
+
+            inspectBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = parseInt(btn.getAttribute('data-inspect'), 10);
+                    openLightbox(isNaN(idx) ? 0 : idx);
+                });
+            });
+
+            if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderLightbox(lightboxIdx - 1));
+            if (lightboxNext) lightboxNext.addEventListener('click', () => renderLightbox(lightboxIdx + 1));
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox || !lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                else if (e.key === 'ArrowLeft') renderLightbox(lightboxIdx - 1);
+                else if (e.key === 'ArrowRight') renderLightbox(lightboxIdx + 1);
+            });
+        }
+
+        initAlRizShowcaseAnimations();
 
         // F. Traveling "Latest Work" Title (Smoothly travels down behind cards)
         const projectWrapper = document.querySelector('.title-sticky-wrapper');
@@ -691,8 +1281,12 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', () => {
                 const filter = btn.getAttribute('data-filter');
 
-                filterButtons.forEach(b => b.classList.remove('active'));
+                filterButtons.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
 
                 projectItems.forEach(item => {
                     const cat = item.getAttribute('data-category');
@@ -1084,6 +1678,104 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initToolsPhysicsPlayground();
+
+    // 13. Company Interview & Hiring Form (SMTP API)
+    const contactForm = document.getElementById('contactInquiryForm');
+    const contactStatus = document.getElementById('contactFormStatus');
+    const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('contactName');
+            const emailInput = document.getElementById('contactEmail');
+            const companyInput = document.getElementById('contactCompany');
+            const topicInput = document.getElementById('contactTopic');
+            const workModeInput = document.getElementById('contactWorkMode');
+            const slotInput = document.getElementById('contactInterviewSlot');
+            const messageInput = document.getElementById('contactMessage');
+            const websiteInput = document.getElementById('contactWebsite');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            const senderEmail = emailInput ? emailInput.value.trim() : '';
+            const company = companyInput ? companyInput.value.trim() : '';
+            const topic = topicInput ? topicInput.value : 'Frontend Developer (React.js)';
+            const workMode = workModeInput ? workModeInput.value : 'Remote';
+            const interviewSlot = slotInput ? slotInput.value.trim() : '';
+            const message = messageInput ? messageInput.value.trim() : '';
+            const website = websiteInput ? websiteInput.value : '';
+
+            if (!name || !senderEmail || !company || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
+                if (contactStatus) {
+                    contactStatus.textContent = 'Please enter your name, work email, company name, and interview details.';
+                    contactStatus.classList.add('is-error');
+                }
+                return;
+            }
+
+            const originalBtnHtml = contactSubmitBtn ? contactSubmitBtn.innerHTML : '';
+            if (contactSubmitBtn) {
+                contactSubmitBtn.disabled = true;
+                contactSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> <span>Sending...</span>';
+            }
+            if (contactStatus) {
+                contactStatus.classList.remove('is-error');
+                contactStatus.textContent = 'Sending interview invitation...';
+            }
+
+            const isLocalPreview = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+            const apiEndpoint = isLocalPreview && window.location.port !== '3000'
+                ? 'http://localhost:3000/api/contact'
+                : '/api/contact';
+
+            try {
+                const res = await fetch(apiEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        email: senderEmail,
+                        company,
+                        topic,
+                        workMode,
+                        interviewSlot,
+                        message,
+                        website
+                    })
+                });
+
+                const contentType = res.headers.get('content-type') || '';
+                const data = contentType.includes('application/json') ? await res.json() : null;
+
+                if (res.ok && data && data.ok) {
+                    if (contactStatus) {
+                        contactStatus.classList.remove('is-error');
+                        contactStatus.textContent = data.message || 'Interview invitation sent successfully! Thank you for reaching out.';
+                    }
+                    contactForm.reset();
+                } else {
+                    const msg = (data && data.error) || 'SMTP endpoint is unavailable right now.';
+                    if (contactStatus) {
+                        contactStatus.classList.add('is-error');
+                        contactStatus.textContent = res.status === 404 || res.status === 405
+                            ? 'Run "npm start" (localhost:3000) or deploy on Vercel to send via SMTP.'
+                            : msg;
+                    }
+                }
+            } catch (err) {
+                if (contactStatus) {
+                    contactStatus.classList.add('is-error');
+                    contactStatus.textContent = isLocalPreview
+                        ? 'Local SMTP server is not running. Run "npm start" in your terminal and try again.'
+                        : 'Network error. Please try again or email mohammedmaideen1020@gmail.com.';
+                }
+            } finally {
+                if (contactSubmitBtn) {
+                    contactSubmitBtn.disabled = false;
+                    contactSubmitBtn.innerHTML = originalBtnHtml;
+                }
+            }
+        });
+    }
 
     // Initialize GSAP
     if (typeof gsap !== 'undefined') {

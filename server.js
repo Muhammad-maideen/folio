@@ -4,7 +4,37 @@ const path = require('path');
 const url = require('url');
 
 const PORT = process.env.PORT || 3000;
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname);
+
+function loadLocalEnv() {
+  const envPath = path.join(ROOT, '.env');
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIndex = trimmed.indexOf('=');
+    if (eqIndex === -1) continue;
+    const key = trimmed.slice(0, eqIndex).trim();
+    const rawVal = trimmed.slice(eqIndex + 1).trim();
+    const val = rawVal.replace(/^(['"])(.*)\1$/, '$2');
+    if (key && !(key in process.env)) {
+      process.env[key] = val;
+    }
+  }
+}
+
+loadLocalEnv();
+const contactHandler = require('./api/contact');
+
+function resolveSafePath(rawPath) {
+  const cleaned = rawPath.replace(/^\/+/, '');
+  const resolved = path.resolve(ROOT, cleaned);
+  if (resolved !== ROOT && !resolved.startsWith(ROOT + path.sep)) {
+    return null;
+  }
+  return resolved;
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -27,15 +57,25 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   const parsedUrl = url.parse(req.url, true);
-  let pathname = decodeURIComponent(parsedUrl.pathname);
+  let pathname;
+  try {
+    pathname = decodeURIComponent(parsedUrl.pathname);
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    return res.end('400 Bad Request');
+  }
+
+  // Handle API contact endpoint
+  if (pathname === '/api/contact') {
+    return contactHandler(req, res);
+  }
 
   // Handle /_next/image?url=...
   if (pathname === '/_next/image') {
     const targetUrl = parsedUrl.query.url;
     if (targetUrl) {
-      let targetPath = targetUrl.replace(/^\//, '');
-      const filePath = path.join(ROOT, targetPath);
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+      const filePath = resolveSafePath(String(targetUrl));
+      if (filePath && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
         const ext = path.extname(filePath).toLowerCase();
         res.writeHead(200, {
           'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
@@ -51,7 +91,11 @@ const server = http.createServer((req, res) => {
     pathname = '/index.html';
   }
 
-  let filePath = path.join(ROOT, pathname);
+  let filePath = resolveSafePath(pathname);
+  if (!filePath) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    return res.end('403 Forbidden');
+  }
 
   // Try direct file
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {

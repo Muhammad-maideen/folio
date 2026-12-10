@@ -17,5 +17,8 @@
     "bootstrap"
   ],
   "author": "Mohammed Maideen",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^10.6.6"
+  }
 }

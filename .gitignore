@@ -7,4 +7,7 @@ Thumbs.db
 desktop.ini
 
 # Environment / Logs
+.env
+.env.*
+!.env.example
 *.log

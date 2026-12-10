@@ -8,9 +8,17 @@
     <meta name="keywords"
         content="Mohammed Maideen, Frontend Developer, React.js, JavaScript, Tailwind CSS, Bootstrap, Shopify Liquid, Reusable UI Components, REST APIs, Payment Gateways, Web Performance" />
     <meta name="author" content="Mohammed Maideen" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Mohammed Maideen | Frontend Developer Portfolio" />
     <meta property="og:description"
         content="Frontend Developer with 3+ years of experience building responsive, scalable web applications with React.js, JavaScript, Tailwind CSS, and Shopify." />
+    <meta property="og:image" content="assets/img/about/maideen-portrait.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mohammed Maideen | Frontend Developer Portfolio" />
+    <meta name="twitter:description"
+        content="Frontend Developer with 3+ years of experience building responsive, scalable web applications with React.js, JavaScript, Tailwind CSS, and Shopify." />
+    <meta name="twitter:image" content="assets/img/about/maideen-portrait.webp" />
+    <meta name="theme-color" content="#0f1012" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mohammed Maideen | Frontend Developer Portfolio</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png" />
@@ -22,24 +30,116 @@
     <!-- Icons: FontAwesome & ValidThemes Icons (Local) -->
     <link rel="stylesheet" href="assets/vendor/static/chunks/0kqlfwpgici5h.css" />
     <link rel="stylesheet" href="assets/vendor/static/chunks/14yhj7sj51-vr.css" />
-    <!-- Bootstrap 5 CSS & Swiper CSS (Local) -->
+    <!-- Bootstrap 5 CSS (Local) -->
     <link rel="stylesheet" href="assets/vendor/static/chunks/2qw5kvkdvobi_.css" />
-    <link rel="stylesheet" href="assets/vendor/static/chunks/3x_wpgxqiyibu.css" />
-    <!-- Rynox Theme Core CSS -->
+    <!-- Core Theme CSS -->
     <link rel="stylesheet" href="assets/vendor/static/chunks/2l5o73dfwbn7-.css" />
     <link rel="stylesheet" href="assets/vendor/static/chunks/098fd_vlfnrs7.css" />
     <link rel="stylesheet" href="style/style.css" />
     <!-- Local Portfolio Enhancements -->
     <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohammed Maideen",
+        "jobTitle": "Frontend Developer",
+        "email": "mailto:mohammedmaideen1020@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "Tamil Nadu",
+            "addressCountry": "IN"
+        },
+        "sameAs": [
+            "https://github.com/Muhammad-maideen",
+            "https://www.linkedin.com/in/mohammed-maideeen-m-66b285249"
+        ],
+        "knowsAbout": ["React.js", "JavaScript", "Tailwind CSS", "Bootstrap", "Shopify Liquid", "REST APIs", "GSAP"]
+    }
+    </script>
 </head>
 
 <body class="bg-dark text-light">
-    <!-- Preloader (Small to Fullscreen 5s Intro) -->
-    <div id="preloader">
+    <!-- Preloader (Small to Fullscreen Intro) -->
+    <div id="preloader" role="button" tabindex="0" aria-label="Click or scroll to enter portfolio">
         <img src="assets/img/loader.jpg" alt="Mohammed Maideen" class="preloader-fullscreen-img" />
+        <div class="preloader-enter-hint">
+            <span>Scroll Down</span>
+            <i class="fas fa-arrow-down" aria-hidden="true"></i>
+        </div>
     </div>
     <!-- Side Backdrop Overlay -->
     <div class="side-backdrop-overlay">
+    </div>
+    <!-- Offcanvas Side Navigation Drawer (outside <header> so it stacks above backdrop without blur) -->
+    <div class="side" id="sideNavDrawer" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-label="Site navigation">
+        <div class="side-drawer-header">
+            <a href="#home" class="side-drawer-logo">
+                <span class="brand-logo-text">Mohammed <span class="accent">Maideen</span></span>
+            </a>
+            <button type="button" class="close-side" aria-label="Close navigation menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="side-navbar-inner">
+            <div class="simple-menu">
+                <ul class="simple-menu-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#services">Skills &amp; Services</a></li>
+                    <li><a href="#experience">Education &amp; Experience</a></li>
+                    <li><a href="#projects-showcase">Projects Showcase</a></li>
+                    <li><a href="#projects">Featured Projects</a></li>
+                    <li><a href="#contact">Contact Me</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="side-widgets">
+            <div class="widget address">
+                <ul>
+                    <li>
+                        <div class="content">
+                            <p>Location</p>
+                            <strong>Tamil Nadu, India • Remote Worldwide</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="content">
+                            <p>Email</p>
+                            <strong>mohammedmaideen1020@gmail.com</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="content">
+                            <p>Availability</p>
+                            <strong>Available for Full-time &amp; Remote Roles</strong>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="widget social">
+                <ul class="link">
+                    <li class="github">
+                        <a href="https://github.com/Muhammad-maideen" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </li>
+                    <li class="linkedin">
+                        <a href="https://www.linkedin.com/in/mohammed-maideeen-m-66b285249" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </li>
+                    <li class="envelope">
+                        <a href="mailto:mohammedmaideen1020@gmail.com" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </div>
     <!-- Main Page Content -->
     <header>
@@ -76,106 +176,20 @@
                             <li>
                                 <a class="nav-social-btn"
                                     href="https://www.linkedin.com/in/mohammed-maideeen-m-66b285249" target="_blank"
-                                    rel="noopener noreferrer">
+                                    rel="noopener noreferrer" aria-label="LinkedIn Profile">
                                     <i class="fab fa-linkedin-in"></i>
                                     <span>LINKEDIN</span>
                                 </a>
                             </li>
+                            <li>
+                                <button type="button" class="nav-social-btn side-menu-trigger"
+                                    aria-label="Open navigation menu" aria-expanded="false"
+                                    aria-controls="sideNavDrawer">
+                                    <i class="fas fa-bars"></i>
+                                    <span>MENU</span>
+                                </button>
+                            </li>
                         </ul>
-                    </div>
-                    <div class="side ">
-                        <span class="close-side">Close <i class="fas fa-times">
-                            </i>
-                        </span>
-                        <div class="container full-nav-attr-logo">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div class="widget">
-                                        <div class="logo"><a href="#home"><span class="brand-logo-text">Mohammed <span
-                                                        class="accent">Maideen</span></span></a></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-xl-7 col-lg-7">
-                                    <div class="side-navbar-inner">
-                                        <div class="simple-menu">
-                                            <ul class="simple-menu-list">
-                                                <li>
-                                                    <a href="#home">Home</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#about">About Me</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#services">Skills &amp; Services</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#experience">Education &amp; Experience</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#projects">Featured Projects</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#contact">Contact Me</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-4 offset-xl-1 col-lg-4 offset-lg-1">
-                                    <div class="side-widgets">
-                                        <div class="widget address">
-                                            <div>
-                                                <ul>
-                                                    <li>
-                                                        <div class="content">
-                                                            <p>Location</p>
-                                                            <strong>Tamil Nadu, India • Remote Worldwide</strong>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="content">
-                                                            <p>Email</p>
-                                                            <strong>mohammedmaideen1020@gmail.com</strong>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="content">
-                                                            <p>Availability</p>
-                                                            <strong>Available for Full-time &amp; Remote Roles</strong>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="widget social">
-                                            <ul class="link">
-                                                <li class="github">
-                                                    <a href="https://github.com/Muhammad-maideen" target="_blank"
-                                                        rel="noopener noreferrer" aria-label="GitHub">
-                                                        <i class="fab fa-github"></i>
-                                                    </a>
-                                                </li>
-                                                <li class="linkedin">
-                                                    <a href="https://www.linkedin.com/in/mohammed-maideeen-m-66b285249"
-                                                        target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                                                        <i class="fab fa-linkedin-in"></i>
-                                                    </a>
-                                                </li>
-                                                <li class="envelope">
-                                                    <a href="mailto:mohammedmaideen1020@gmail.com" aria-label="Email">
-                                                        <i class="fas fa-envelope"></i>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -281,7 +295,7 @@
                         <div class="icon about-author-thumb">
                             <div class="about-img-frame">
                                 <img alt="Mohammed Maideen - Frontend Developer" loading="lazy" width="681"
-                                    height="1024" decoding="async" src="assets/img/about/me (3).png" />
+                                    height="1024" decoding="async" src="assets/img/about/maideen-portrait.webp" />
                             </div>
                         </div>
                         <!-- Center: About Content -->
@@ -352,15 +366,15 @@
                     <div class="tools-playground-label">
                         <span class="sub-title mb-0">TOOLS &amp; TECHNOLOGIES I LEARNED</span>
                     </div>
-                    <!-- <div class="tools-playground-controls">
+                    <div class="tools-playground-controls">
                         <span class="tools-drag-hint">
-                            <i class="fas fa-hand-pointer"></i> Drag &amp; throw pills
+                            <i class="fas fa-hand-pointer" aria-hidden="true"></i> Drag &amp; throw pills
                         </span>
                         <button type="button" class="tools-replay-btn" id="replayToolsPills"
                             aria-label="Replay falling pills" title="Drop pills again">
-                            <i class="fas fa-redo"></i>
+                            <i class="fas fa-redo" aria-hidden="true"></i>
                         </button>
-                    </div> -->
+                    </div>
                 </div>
                 <div class="tools-physics-stage" id="toolsPhysicsStage">
                     <div class="tool-pill tool-pill--dark-lime" data-pill="react">
@@ -428,7 +442,7 @@
                         <div class="card-item">
                             <div class="services-style-one-item">
                                 <div class="icon">
-                                    <img alt="icon" loading="lazy" width="80" height="80" decoding="async"
+                                    <img alt="" loading="lazy" width="80" height="80" decoding="async"
                                         src="assets/img/icon/1.png" />
                                 </div>
                                 <div class="info">
@@ -442,7 +456,7 @@
                         <div class="card-item">
                             <div class="services-style-one-item">
                                 <div class="icon">
-                                    <img alt="icon" loading="lazy" width="80" height="80" decoding="async"
+                                    <img alt="" loading="lazy" width="80" height="80" decoding="async"
                                         src="assets/img/icon/2.png" />
                                 </div>
                                 <div class="info">
@@ -456,7 +470,7 @@
                         <div class="card-item">
                             <div class="services-style-one-item">
                                 <div class="icon">
-                                    <img alt="icon" loading="lazy" width="80" height="80" decoding="async"
+                                    <img alt="" loading="lazy" width="80" height="80" decoding="async"
                                         src="assets/img/icon/3.png" />
                                 </div>
                                 <div class="info">
@@ -470,7 +484,7 @@
                         <div class="card-item">
                             <div class="services-style-one-item">
                                 <div class="icon">
-                                    <img alt="icon" loading="lazy" width="80" height="80" decoding="async"
+                                    <img alt="" loading="lazy" width="80" height="80" decoding="async"
                                         src="assets/img/icon/4.png" />
                                 </div>
                                 <div class="info">
@@ -570,6 +584,96 @@
             </div>
         </div>
     </div>
+    <section id="projects-showcase" class="projects-showcase-area bg-gray">
+        <div class="showcase-ambient-glow" aria-hidden="true"></div>
+
+        <div class="container">
+            <div class="showcase-header row align-items-end justify-content-between g-3">
+                <div class="col-lg-8">
+                    <div class="showcase-eyebrow-row">
+                        <span class="sub-title showcase-eyebrow">FEATURED CASE STUDY</span>
+                        <span class="showcase-case-pill">
+                            <i class="fas fa-layer-group" aria-hidden="true"></i> 5-Screen Interactive Flow
+                        </span>
+                    </div>
+                    <h2 class="showcase-main-title">Al-Riz Biriyani — Online Ordering &amp; Kitchen Showcase</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="showcase-pin-wrapper" id="showcasePinWrapper">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <!-- Centered col-lg-8 Dual-Device (Desktop Browser + Synced Mobile Preview) GSAP Stage -->
+                    <div class="col-12 col-lg-8 showcase-browser-col">
+                        <div class="showcase-devices-stage">
+                            <div class="showcase-browser-frame" id="showcaseBrowserFrame">
+                                <div class="showcase-browser-bar">
+                                    <div class="browser-dots" aria-hidden="true">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                    <div class="browser-url" id="showcaseUrl">alrizbiriyani.com/home</div>
+                                    <div class="browser-bar-actions">
+                                        <button type="button" class="browser-expand-btn" id="showcaseExpandBtn"
+                                            aria-label="Inspect full layout" title="Inspect full layout">
+                                            <i class="fas fa-expand-alt"></i>
+                                            <span>Full View</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="showcase-viewport" id="showcaseViewport">
+                                    <div class="showcase-slide is-active" data-slide="0">
+                                        <img src="assets/img/showcase/alriz-home.jpg" alt="Al-Riz Biriyani Home Layout"
+                                            class="showcase-img" loading="eager" />
+                                    </div>
+                                    <div class="showcase-slide" data-slide="1">
+                                        <img src="assets/img/showcase/alriz-about.jpg" alt="The House of Al-Riz About Layout"
+                                            class="showcase-img" loading="eager" />
+                                    </div>
+                                    <div class="showcase-slide" data-slide="2">
+                                        <img src="assets/img/showcase/alriz-menu.jpg" alt="Al-Riz Our Kitchen Menu Layout"
+                                            class="showcase-img" loading="eager" />
+                                    </div>
+                                    <div class="showcase-slide" data-slide="3">
+                                        <img src="assets/img/showcase/alriz-orders.jpg" alt="Al-Riz Book Orders Layout"
+                                            class="showcase-img" loading="eager" />
+                                    </div>
+                                    <div class="showcase-slide" data-slide="4">
+                                        <img src="assets/img/showcase/alriz-contact.jpg"
+                                            alt="Reach Al-Riz Contact &amp; Bulk Orders Layout" class="showcase-img"
+                                            loading="eager" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Synced Mobile Responsive Device Mockup (Desktop & Tablet Stage) -->
+                            <div class="showcase-phone-frame" id="showcasePhoneFrame" aria-hidden="true">
+                                <div class="phone-notch"><span></span></div>
+                                <div class="phone-viewport" id="showcasePhoneViewport">
+                                    <div class="phone-slide is-active" data-phone-slide="0">
+                                        <img src="assets/img/showcase/alriz-home.jpg" alt="" class="phone-screen-img" loading="eager" />
+                                    </div>
+                                    <div class="phone-slide" data-phone-slide="1">
+                                        <img src="assets/img/showcase/alriz-about.jpg" alt="" class="phone-screen-img" loading="eager" />
+                                    </div>
+                                    <div class="phone-slide" data-phone-slide="2">
+                                        <img src="assets/img/showcase/alriz-menu.jpg" alt="" class="phone-screen-img" loading="eager" />
+                                    </div>
+                                    <div class="phone-slide" data-phone-slide="3">
+                                        <img src="assets/img/showcase/alriz-orders.jpg" alt="" class="phone-screen-img" loading="eager" />
+                                    </div>
+                                    <div class="phone-slide" data-phone-slide="4">
+                                        <img src="assets/img/showcase/alriz-contact.jpg" alt="" class="phone-screen-img" loading="eager" />
+                                    </div>
+                                </div>
+                                <div class="phone-home-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     <div id="projects"
         class="project-style-one-area overflow-hidden title-sticky-wrapper bg-gray projects-section-padding">
         <div class="container title-container">
@@ -584,13 +688,13 @@
         <div class="container cards-container">
             <div class="row mb-3">
                 <div class="col-12 text-center">
-                    <div class="project-filter-nav">
-                        <button type="button" class="filter-btn active" data-filter="all">All Projects (14)</button>
-                        <button type="button" class="filter-btn" data-filter="react">React.js &amp; Tailwind</button>
-                        <button type="button" class="filter-btn" data-filter="shopify">Shopify Liquid &amp; CSS</button>
-                        <button type="button" class="filter-btn" data-filter="html-css">HTML, CSS, Bootstrap &amp;
+                    <div class="project-filter-nav" role="group" aria-label="Filter projects by technology">
+                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (14)</button>
+                        <button type="button" class="filter-btn" data-filter="react" aria-pressed="false">React.js &amp; Tailwind</button>
+                        <button type="button" class="filter-btn" data-filter="shopify" aria-pressed="false">Shopify Liquid &amp; CSS</button>
+                        <button type="button" class="filter-btn" data-filter="html-css" aria-pressed="false">HTML, CSS, Bootstrap &amp;
                             JS</button>
-                        <button type="button" class="filter-btn" data-filter="php">PHP, CSS &amp; Bootstrap</button>
+                        <button type="button" class="filter-btn" data-filter="php" aria-pressed="false">PHP, CSS &amp; Bootstrap</button>
                     </div>
                 </div>
             </div>
@@ -966,29 +1070,94 @@
                 <div class="row mb-5">
                     <div class="col-lg-8 offset-lg-2 text-center">
                         <div class="site-heading mb-0">
-                            <div class="sub-title">LET'S CONNECT</div>
+                            <div class="sub-title">HIRE &amp; INTERVIEW</div>
                             <h2 class="title"
                                 style="font-size: clamp(26px, 3.8vw, 42px); font-weight: 800; line-height: 1.25; margin-top: 10px;">
-                                Have an upcoming project or looking to hire a Frontend Developer?
+                                Looking to Hire a Frontend Developer? Let's Schedule an Interview.
                             </h2>
-                            <p class="mt-3 text-muted"
-                                style="font-size: clamp(15px, 1.6vw, 17px); max-width: 620px; margin-left: auto; margin-right: auto; line-height: 1.6;">
-                                I am actively available for full-time engineering roles, freelance contracts, and
-                                Shopify development. Let's discuss how we can build something impactful together.
+                            <p class="mt-3 footer-lead-copy"
+                                style="font-size: clamp(15px, 1.6vw, 17px); max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                                Reviewed my portfolio and interested in moving forward? Send your company details,
+                                open role, and interview availability directly to my inbox.
                             </p>
                             <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 mt-4">
                                 <span class="badge-status-pill"
                                     style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: rgba(193, 242, 77, 0.1); border: 1px solid rgba(193, 242, 77, 0.3); color: var(--color-primary); font-size: 13px; font-weight: 600;">
                                     <span
                                         style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); display: inline-block;"></span>
-                                    Available for Immediate Hire
+                                    Available for Immediate Joining &amp; Interviews
                                 </span>
                                 <span style="color: #94a3b8; font-size: 13px;">
                                     <i class="fas fa-map-marker-alt me-1" style="color: var(--color-primary);"></i> Tamil
-                                    Nadu, India • Remote Worldwide
+                                    Nadu, India • Open to Remote &amp; Relocation
                                 </span>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Company Interview & Hiring Form -->
+                <div class="row mb-5">
+                    <div class="col-lg-8 offset-lg-2">
+                        <form id="contactInquiryForm" class="contact-inquiry-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contactName" class="visually-hidden">Recruiter or Hiring Manager Name</label>
+                                    <input type="text" id="contactName" name="name" class="contact-input"
+                                        placeholder="Recruiter / Hiring Manager Name *" required autocomplete="name" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="visually-hidden">Company Work Email</label>
+                                    <input type="email" id="contactEmail" name="email" class="contact-input"
+                                        placeholder="Work Email *" required autocomplete="email" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactCompany" class="visually-hidden">Company Name</label>
+                                    <input type="text" id="contactCompany" name="company" class="contact-input"
+                                        placeholder="Company / Organization Name *" required autocomplete="organization" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactTopic" class="visually-hidden">Role or Position</label>
+                                    <select id="contactTopic" name="topic" class="contact-input">
+                                        <option value="Frontend Developer (React.js)">Frontend Developer (React.js)</option>
+                                        <option value="JavaScript / UI Developer">JavaScript / UI Developer</option>
+                                        <option value="Shopify / E-Commerce Frontend Developer">Shopify / E-Commerce Frontend Developer</option>
+                                        <option value="Full-Time Engineering Role">Full-Time Engineering Role</option>
+                                        <option value="Contract / Freelance Role">Contract / Freelance Role</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactWorkMode" class="visually-hidden">Work Mode &amp; Location</label>
+                                    <select id="contactWorkMode" name="workMode" class="contact-input">
+                                        <option value="Remote">Work Mode: Remote</option>
+                                        <option value="Hybrid">Work Mode: Hybrid</option>
+                                        <option value="On-site">Work Mode: On-site</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactInterviewSlot" class="visually-hidden">Preferred Interview Date or Time</label>
+                                    <input type="text" id="contactInterviewSlot" name="interviewSlot" class="contact-input"
+                                        placeholder="Preferred Interview Date / Time (Optional)" />
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactMessage" class="visually-hidden">Role Details and Interview Invitation</label>
+                                    <textarea id="contactMessage" name="message" rows="4" class="contact-input"
+                                        placeholder="Share role details, interview process, location, or meeting link *" required></textarea>
+                                </div>
+                                <div class="col-12 d-none" aria-hidden="true">
+                                    <label for="contactWebsite">Website</label>
+                                    <input type="text" id="contactWebsite" name="website" tabindex="-1"
+                                        autocomplete="off" />
+                                </div>
+                                <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                                    <button type="submit" class="btn-contact-submit" id="contactSubmitBtn">
+                                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                                        <span>Send Interview Invitation</span>
+                                    </button>
+                                    <p id="contactFormStatus" class="contact-form-status m-0" role="status" aria-live="polite"></p>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
@@ -1034,34 +1203,57 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Footer Bottom Bar -->
+                <div class="footer-bottom-bar">
+                    <p class="footer-copyright m-0">&copy; 2026 Mohammed Maideen. All rights reserved.</p>
+                    <nav class="footer-quick-links" aria-label="Footer navigation">
+                        <a href="#about">About</a>
+                        <a href="#services">Skills</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#projects-showcase">Showcase</a>
+                        <a href="#projects">Projects</a>
+                    </nav>
+                </div>
             </div>
         </div>
     </footer>
-    <!-- Video Modal Popup -->
-    <div class="video-modal-backdrop">
-        <div class="video-modal-container">
-            <button class="video-modal-close" aria-label="Close video">
-                <i class="fas fa-times">
-                </i>
-            </button>
-            <video id="modalVideo" controls playsinline>
-                <source src="assets/video/2.mp4" type="video/mp4" />
-                Your browser does not support HTML5 video.
-            </video>
+    <!-- Showcase Full-Layout Lightbox Modal -->
+    <div class="showcase-lightbox-backdrop" id="showcaseLightbox" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="lightboxTitle">
+        <div class="showcase-lightbox-dialog">
+            <div class="showcase-lightbox-header">
+                <div class="lightbox-meta">
+                    <span class="showcase-step-counter" id="lightboxCounter">01 / 05</span>
+                    <h4 id="lightboxTitle">Biryani Brings Back Memories</h4>
+                </div>
+                <div class="lightbox-controls">
+                    <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Previous layout">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Next layout">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button type="button" class="lightbox-close-btn" id="lightboxClose" aria-label="Close layout preview">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="showcase-lightbox-body" id="lightboxBody">
+                <img src="assets/img/showcase/alriz-home.jpg" alt="Full Layout Preview" id="lightboxImg" />
+            </div>
         </div>
     </div>
     <!-- Floating Scroll to Top Button -->
     <button class="scroll-top-btn floating-scroll-top" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
-    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll, Swiper, Matter.js (Local) -->
+    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll, Matter.js (Local) -->
     <script src="assets/vendor/gsap.min.js">
     </script>
     <script src="assets/vendor/ScrollTrigger.min.js">
     </script>
     <script src="assets/vendor/lenis.min.js">
-    </script>
-    <script src="assets/vendor/swiper-bundle.min.js">
     </script>
     <script src="assets/vendor/matter.min.js">
     </script>
