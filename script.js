@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Mohammed Maideen Portfolio - Interactive JavaScript Engine & GSAP Animations
  */
 
@@ -82,6 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         ScrollTrigger.refresh(true);
                     });
                 }
+                if (typeof window.playHeroEntrance === 'function') {
+                    window.playHeroEntrance();
+                }
             };
 
             if (typeof gsap !== 'undefined') {
@@ -92,12 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Smooth all-sides zoom animated in GSAP from small to full-screen
                 tl.to(preloaderImg, {
                     scale: 1.25,
-                    duration: 1.8,
+                    duration: 1.6,
                     ease: 'power2.inOut'
                 })
+                    .set(preloader, { pointerEvents: 'none' }, '-=0.5')
                     .to(preloader, {
                         opacity: 0,
-                        duration: 0.8,
+                        duration: 0.65,
                         ease: 'power2.out'
                     }, '-=0.5'); // Seamless fade out as it reaches fullscreen
             } else {
@@ -302,35 +306,43 @@ document.addEventListener('DOMContentLoaded', () => {
         counters.forEach(c => counterObserver.observe(c));
     }
 
-    // 9. Interactive 3D Tilt on Cards (pointer devices only)
+    // 9. Interactive 3D Tilt on Cards (pointer devices only, rAF-throttled)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const tiltCards = document.querySelectorAll('.portfolio-style-one, .project-card, .services-style-one-item, .pricing-style-one-item');
         tiltCards.forEach(card => {
+            let tiltRaf = null;
             card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-
-                const rotateX = ((y - centerY) / centerY) * -7;
-                const rotateY = ((x - centerX) / centerX) * 7;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+                if (tiltRaf) cancelAnimationFrame(tiltRaf);
+                const clientX = e.clientX;
+                const clientY = e.clientY;
+                tiltRaf = requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const x = clientX - rect.left;
+                    const y = clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, -6px, 0)`;
+                });
             });
 
             card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+                if (tiltRaf) cancelAnimationFrame(tiltRaf);
+                card.style.transform = '';
             });
         });
     }
 
-    // 10. GSAP & ScrollTrigger Animations
+    // 10. GSAP & ScrollTrigger Animations (Smooth 60fps AOS across all sections)
     function initGSAPAnimations() {
         if (typeof gsap === 'undefined') return;
 
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         if (typeof ScrollTrigger !== 'undefined') {
             gsap.registerPlugin(ScrollTrigger);
+            ScrollTrigger.config({ ignoreMobileResize: true });
 
             if (lenis) {
                 lenis.on('scroll', ScrollTrigger.update);
@@ -341,23 +353,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // A. Hero Banner Entrance
-        gsap.from('.banner-style-one-area h2', {
-            opacity: 0,
-            y: 50,
-            duration: 1.2,
-            ease: 'power3.out',
-            delay: 0.2
-        });
-
-        gsap.from('.banner-style-one-area p', {
-            opacity: 0,
-            y: 30,
-            duration: 1,
-            stagger: 0.15,
-            ease: 'power2.out',
-            delay: 0.5
-        });
+        // A. Hero Banner Entrance (plays cleanly right after preloader reveals the page)
+        let heroPlayed = false;
+        const heroEls = document.querySelectorAll('.banner-style-one-area h2, .banner-style-one-area .content p, .banner-style-one-area p.quotes, .banner-style-one-area .hero-actions');
+        if (!prefersReducedMotion && heroEls.length) {
+            gsap.set(heroEls, { opacity: 0, y: 32, force3D: true });
+        }
+        window.playHeroEntrance = () => {
+            if (heroPlayed || prefersReducedMotion) {
+                gsap.set(heroEls, { clearProps: 'transform,opacity' });
+                return;
+            }
+            heroPlayed = true;
+            gsap.to(heroEls, {
+                opacity: 1,
+                y: 0,
+                duration: 0.75,
+                stagger: 0.1,
+                ease: 'power3.out',
+                force3D: true,
+                clearProps: 'transform,opacity'
+            });
+        };
+        if (!preloader || preloader.style.display === 'none') {
+            window.playHeroEntrance();
+        }
 
         // B. Giant "MAIDEEN" Text Scrub Reveal on Scroll
         const rynoxTrigger = document.querySelector('.text-scroll-items');
@@ -413,16 +433,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 ).join(' ');
             }
 
-            if (typeof ScrollTrigger !== 'undefined') {
+            if (typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
                 gsap.from(heading.querySelectorAll('.split-word-inner'), {
                     y: '100%',
                     opacity: 0,
-                    duration: 0.8,
+                    duration: 0.72,
                     stagger: 0.03,
                     ease: 'power3.out',
+                    force3D: true,
+                    clearProps: 'transform,opacity',
                     scrollTrigger: {
                         trigger: heading,
-                        start: 'top 85%',
+                        start: 'top 88%',
                         once: true
                     }
                 });
@@ -535,7 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
             projectRevealTweens = [];
 
             const allCards = Array.from(document.querySelectorAll('.project-item'));
-            gsap.set(allCards, { clearProps: 'transform,filter,opacity' });
+            gsap.set(allCards, { clearProps: 'transform,opacity' });
             gsap.set(document.querySelectorAll('.portfolio-style-one'), { clearProps: 'transform,opacity' });
 
             const visibleCards = allCards.filter(
@@ -557,14 +579,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
-            if (
-                typeof ScrollTrigger === 'undefined' ||
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            ) {
+            if (typeof ScrollTrigger === 'undefined' || prefersReducedMotion) {
                 return;
             }
 
-            // Scroll-reveal entrance per row on inner .portfolio-style-one cards
+            // Smooth AOS scroll-reveal entrance per row on inner .portfolio-style-one cards
             rows.forEach(rowCards => {
                 const unrevealedCols = rowCards.filter(col => !col.dataset.cardRevealed);
                 if (!unrevealedCols.length) return;
@@ -575,13 +594,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const revealTween = gsap.fromTo(
                     innerCards,
-                    { opacity: 0, y: 48 },
+                    { opacity: 0, y: 42 },
                     {
                         opacity: 1,
                         y: 0,
-                        duration: 0.75,
-                        stagger: 0.12,
+                        duration: 0.65,
+                        stagger: 0.1,
                         ease: 'power3.out',
+                        force3D: true,
                         clearProps: 'transform,opacity',
                         scrollTrigger: {
                             trigger: rowCards[0],
@@ -598,7 +618,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 projectRevealTweens.push(revealTween);
             });
 
-            if (window.innerHeight <= 540) {
+            // Lightweight GPU-only sticky stack depth on desktop (>= 992px)
+            if (window.innerWidth < 992 || window.innerHeight <= 540) {
                 return;
             }
 
@@ -609,17 +630,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const tween = gsap.fromTo(
                     rowCards,
-                    { scale: 1, filter: 'brightness(1)' },
+                    { scale: 1, opacity: 1 },
                     {
                         scale: cfg.minScale,
-                        filter: 'brightness(0.65)',
+                        opacity: 0.82,
                         ease: 'none',
+                        force3D: true,
                         immediateRender: false,
                         scrollTrigger: {
                             trigger: nextRowTrigger,
-                            start: 'top 75%',
+                            start: 'top 76%',
                             end: () => 'top ' + (nextStackTop + 12) + 'px',
-                            scrub: 0.45,
+                            scrub: 0.35,
                             invalidateOnRefresh: true
                         }
                     }
@@ -639,47 +661,86 @@ document.addEventListener('DOMContentLoaded', () => {
                     clearTimeout(projectImgTimer);
                     projectImgTimer = setTimeout(() => {
                         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-                    }, 100);
+                    }, 120);
                 }, { once: true });
             }
         });
 
+        let lastWindowWidth = window.innerWidth;
         let lastStackMode = window.innerWidth >= 992 ? 'desktop' : (window.innerWidth >= 768 ? 'tablet' : 'mobile');
         let stackResizeTimer = null;
         window.addEventListener('resize', () => {
             clearTimeout(stackResizeTimer);
             stackResizeTimer = setTimeout(() => {
-                const currentMode = window.innerWidth >= 992 ? 'desktop' : (window.innerWidth >= 768 ? 'tablet' : 'mobile');
+                const w = window.innerWidth;
+                if (Math.abs(w - lastWindowWidth) < 20) return;
+                lastWindowWidth = w;
+                const currentMode = w >= 992 ? 'desktop' : (w >= 768 ? 'tablet' : 'mobile');
                 if (currentMode !== lastStackMode || window.innerHeight <= 540) {
                     lastStackMode = currentMode;
                     rebuildProjectStackCards();
                 }
                 if (typeof ScrollTrigger !== 'undefined') {
-                    requestAnimationFrame(() => {
-                        if (typeof window.rebuildProjectStackCards === 'function') {
-                            window.rebuildProjectStackCards();
-                        }
-                        ScrollTrigger.refresh(true);
-                    });
+                    ScrollTrigger.refresh();
                 }
-            }, 150);
+            }, 180);
         });
 
-        // H. Services & Project Cards Stagger
-        const serviceItems = document.querySelectorAll('.services-style-one-item');
-        if (serviceItems.length > 0 && typeof ScrollTrigger !== 'undefined') {
-            gsap.from(serviceItems, {
-                opacity: 0,
-                y: 40,
-                duration: 0.9,
-                stagger: 0.15,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: '.services-style-one-items',
-                    start: 'top 85%',
-                    once: true
-                }
+        // H. Services Cards Stagger & Site-Wide Smooth AOS Section Reveals
+        if (!prefersReducedMotion && typeof ScrollTrigger !== 'undefined') {
+            const aosReveal = (targets, triggerEl, opts = {}) => {
+                const els = typeof targets === 'string' ? document.querySelectorAll(targets) : targets;
+                const trigger = typeof triggerEl === 'string' ? document.querySelector(triggerEl) : triggerEl;
+                if (!els || !els.length || !trigger) return;
+
+                gsap.fromTo(
+                    els,
+                    {
+                        opacity: 0,
+                        y: opts.y !== undefined ? opts.y : 34,
+                        scale: opts.scale !== undefined ? opts.scale : 1
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: opts.duration || 0.7,
+                        stagger: opts.stagger || 0,
+                        ease: 'power3.out',
+                        force3D: true,
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger,
+                            start: opts.start || 'top 88%',
+                            once: true
+                        }
+                    }
+                );
+            };
+
+            // About Section AOS
+            aosReveal('.about-author-thumb', '#about', { y: 36, scale: 0.96, duration: 0.8 });
+            aosReveal('.about-main-content .sub-title, .about-hero-title, .about-bio-text, .about-actions-group', '.about-main-content', { y: 30, stagger: 0.09 });
+            aosReveal('.stat-counter-card', '.about-stats-col', { y: 28, stagger: 0.12 });
+            aosReveal('.tools-playground-header', '.tools-playground-block', { y: 24 });
+
+            // Services Section AOS
+            aosReveal('.services-style-one-item', '.services-style-one-items', { y: 38, stagger: 0.12, duration: 0.72 });
+
+            // Experience Section AOS
+            aosReveal('#experience .site-heading', '#experience', { y: 26 });
+            document.querySelectorAll('.timeline-item-row').forEach(row => {
+                aosReveal(row, row, { y: 34, duration: 0.72 });
             });
+
+            // Latest Work Filter Bar AOS
+            aosReveal('.project-filter-nav', '.cards-container', { y: 24, duration: 0.65 });
+
+            // Contact / Hire Section AOS
+            aosReveal('#contact .site-heading', '#contact', { y: 30 });
+            aosReveal('#contactInquiryForm', '#contactInquiryForm', { y: 34, duration: 0.75 });
+            aosReveal('.footer-contact-wrapper', '.footer-contact-wrapper', { y: 26, duration: 0.65 });
+            aosReveal('.footer-bottom-bar', '.footer-bottom-bar', { y: 20, duration: 0.6, start: 'top 95%' });
         }
     }
 
