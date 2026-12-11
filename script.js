@@ -75,7 +75,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (typeof ScrollTrigger !== 'undefined') {
-                    ScrollTrigger.refresh();
+                    requestAnimationFrame(() => {
+                        if (typeof window.rebuildProjectStackCards === 'function') {
+                            window.rebuildProjectStackCards();
+                        }
+                        ScrollTrigger.refresh(true);
+                    });
                 }
             };
 
@@ -453,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const cardsContainer = projectWrapper.querySelector('.cards-container');
                     const cardsH = cardsContainer ? cardsContainer.offsetHeight : projectWrapper.offsetHeight;
                     const headingH = stickyHeading.offsetHeight;
-                    return Math.min(180, Math.max(90, (cardsH - headingH) * 0.12));
+                    return Math.min(220, Math.max(110, (cardsH - headingH) * 0.14));
                 };
 
                 const tween = gsap.to(stickyHeading, {
@@ -462,7 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     scrollTrigger: {
                         trigger: projectWrapper,
                         start: "top top+=80",
-                        end: "top+=450 top",
+                        end: "top+=640 top",
                         scrub: 1,
                         invalidateOnRefresh: true
                     }
@@ -479,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const getMaxTravelMobile = () => {
                     const cardsContainer = projectWrapper.querySelector('.cards-container');
                     const cardsH = cardsContainer ? cardsContainer.offsetHeight : projectWrapper.offsetHeight;
-                    return Math.min(110, Math.max(60, (cardsH - stickyHeading.offsetHeight) * 0.08));
+                    return Math.min(130, Math.max(70, (cardsH - stickyHeading.offsetHeight) * 0.1));
                 };
 
                 const tween = gsap.to(stickyHeading, {
@@ -488,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     scrollTrigger: {
                         trigger: projectWrapper,
                         start: "top top+=70",
-                        end: "top+=350 top",
+                        end: "top+=440 top",
                         scrub: 0.9,
                         invalidateOnRefresh: true
                     }
@@ -501,8 +506,9 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // G. Sticky Stacking Project Cards (Cards stay pinned while following cards slide over them)
+        // G. Sticky Stacking Project Cards + Scroll Reveal Entrance
         let projectStackTweens = [];
+        let projectRevealTweens = [];
 
         function getStackLayoutConfig() {
             const w = window.innerWidth;
@@ -522,8 +528,15 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             projectStackTweens = [];
 
+            projectRevealTweens.forEach(t => {
+                if (t.scrollTrigger) t.scrollTrigger.kill();
+                t.kill();
+            });
+            projectRevealTweens = [];
+
             const allCards = Array.from(document.querySelectorAll('.project-item'));
             gsap.set(allCards, { clearProps: 'transform,filter,opacity' });
+            gsap.set(document.querySelectorAll('.portfolio-style-one'), { clearProps: 'transform,opacity' });
 
             const visibleCards = allCards.filter(
                 item => !item.classList.contains('filter-hidden') && item.style.display !== 'none'
@@ -546,9 +559,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (
                 typeof ScrollTrigger === 'undefined' ||
-                window.innerHeight <= 540 ||
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches
             ) {
+                return;
+            }
+
+            // Scroll-reveal entrance per row on inner .portfolio-style-one cards
+            rows.forEach(rowCards => {
+                const unrevealedCols = rowCards.filter(col => !col.dataset.cardRevealed);
+                if (!unrevealedCols.length) return;
+                const innerCards = unrevealedCols
+                    .map(col => col.querySelector('.portfolio-style-one'))
+                    .filter(Boolean);
+                if (!innerCards.length) return;
+
+                const revealTween = gsap.fromTo(
+                    innerCards,
+                    { opacity: 0, y: 48 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.75,
+                        stagger: 0.12,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: rowCards[0],
+                            start: 'top 90%',
+                            once: true,
+                            onEnter: () => {
+                                unrevealedCols.forEach(col => {
+                                    col.dataset.cardRevealed = 'true';
+                                });
+                            }
+                        }
+                    }
+                );
+                projectRevealTweens.push(revealTween);
+            });
+
+            if (window.innerHeight <= 540) {
                 return;
             }
 
@@ -564,9 +614,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         scale: cfg.minScale,
                         filter: 'brightness(0.65)',
                         ease: 'none',
+                        immediateRender: false,
                         scrollTrigger: {
                             trigger: nextRowTrigger,
-                            start: 'top 72%',
+                            start: 'top 75%',
                             end: () => 'top ' + (nextStackTop + 12) + 'px',
                             scrub: 0.45,
                             invalidateOnRefresh: true
@@ -580,6 +631,19 @@ document.addEventListener('DOMContentLoaded', () => {
         window.rebuildProjectStackCards = rebuildProjectStackCards;
         rebuildProjectStackCards();
 
+        // Refresh ScrollTrigger when lazy-loaded project thumbnails decode
+        let projectImgTimer = null;
+        document.querySelectorAll('#projects .thumb img').forEach(img => {
+            if (!img.complete) {
+                img.addEventListener('load', () => {
+                    clearTimeout(projectImgTimer);
+                    projectImgTimer = setTimeout(() => {
+                        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                    }, 100);
+                }, { once: true });
+            }
+        });
+
         let lastStackMode = window.innerWidth >= 992 ? 'desktop' : (window.innerWidth >= 768 ? 'tablet' : 'mobile');
         let stackResizeTimer = null;
         window.addEventListener('resize', () => {
@@ -591,7 +655,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     rebuildProjectStackCards();
                 }
                 if (typeof ScrollTrigger !== 'undefined') {
-                    ScrollTrigger.refresh();
+                    requestAnimationFrame(() => {
+                        if (typeof window.rebuildProjectStackCards === 'function') {
+                            window.rebuildProjectStackCards();
+                        }
+                        ScrollTrigger.refresh(true);
+                    });
                 }
             }, 150);
         });
@@ -645,7 +714,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     window.rebuildProjectStackCards();
                 }
                 if (typeof ScrollTrigger !== 'undefined') {
-                    ScrollTrigger.refresh();
+                    requestAnimationFrame(() => {
+                        if (typeof window.rebuildProjectStackCards === 'function') {
+                            window.rebuildProjectStackCards();
+                        }
+                        ScrollTrigger.refresh(true);
+                    });
                 }
             });
         });
