@@ -3335,9 +3335,15 @@ img {
     border-radius: 20px;
 }
 
+/* Hover for Case Study flip disabled */
 .project-flip-card:hover .project-flip-inner,
 .project-flip-card:focus-visible .project-flip-inner {
-    transform: rotateY(180deg);
+    transform: none;
+}
+
+.project-front-hint,
+.project-flip-back {
+    display: none !important;
 }
 
 .project-flip-front,
