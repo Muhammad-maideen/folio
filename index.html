@@ -578,50 +578,19 @@
     </div>
     <div id="projects" class="project-style-one-area title-sticky-wrapper bg-gray projects-section-padding">
         <div class="container">
-            <div class="projects-split-layout">
-                <!-- Left Sticky Panel -->
-                <aside class="projects-sticky-left">
-                    <div class="projects-sticky-inner">
-                        <div class="projects-eyebrow">
-                            <span class="sub-title mb-0">LATEST WORK</span>
-                        </div>
+            <div class="projects-grid-header text-center">
+                <h2 class="projects-grid-title">LATEST <span>WORK</span></h2>
+                <div class="project-filter-nav" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+                    <button type="button" class="filter-btn" data-filter="react">React.js &amp; Tailwind</button>
+                    <button type="button" class="filter-btn" data-filter="shopify">Shopify Liquid &amp; CSS</button>
+                    <button type="button" class="filter-btn" data-filter="html">HTML, CSS, Bootstrap &amp; JS</button>
+                    <button type="button" class="filter-btn" data-filter="php">PHP, CSS &amp; Bootstrap</button>
+                </div>
+            </div>
 
-                        <div class="projects-active-meta" id="projectsActiveMeta">
-                            <div class="projects-active-number" id="activeProjectNumber">01</div>
-                            <h3 class="projects-active-title" id="activeProjectTitle">Restaurant POS</h3>
-                            <ul class="projects-active-tags" id="activeProjectTags">
-                                <li>React.js</li>
-                                <li>Tailwind CSS</li>
-                                <li>POS System</li>
-                            </ul>
-                            <div class="projects-active-actions">
-                                <a class="btn-style-one" id="activeProjectBtn" href="https://alrizq.vercel.app/"
-                                    target="_blank" rel="noopener noreferrer">
-                                    <div class="icon">
-                                        <svg width="20" height="18" viewBox="0 0 20 18" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M1 17L17 1H7.8" stroke="#232323" stroke-width="2"></path>
-                                        </svg>
-                                    </div>
-                                    <span>Visit Live Site</span>
-                                    <div class="icon">
-                                        <svg width="20" height="18" viewBox="0 0 20 18" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M1 17L17 1H7.8" stroke="#232323" stroke-width="2"></path>
-                                        </svg>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="projects-progress-track" aria-hidden="true">
-                            <div class="projects-progress-fill" id="projectsProgressFill"></div>
-                        </div>
-                    </div>
-                </aside>
-
-                <!-- Right Scrolling Project Cards -->
-                <div class="projects-cards-right portfolio-style-one-items">
+            <!-- 2-Column Project Cards Grid -->
+            <div class="projects-cards-right portfolio-style-one-items">
                     <!-- 01: Restaurant POS -->
                     <article class="project-item" data-category="react" data-index="01"
                         data-title="Restaurant POS" data-url="https://alrizq.vercel.app/"

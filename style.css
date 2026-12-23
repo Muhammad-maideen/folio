@@ -3274,11 +3274,37 @@ img {
     transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Right column: vertical stack of 3D flip cards */
-.projects-cards-right {
+/* 2-column grid of 3D flip cards + centered header & filter bar */
+.projects-grid-header {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.projects-grid-title {
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin: 0 0 18px;
+    color: var(--color-heading, #ffffff);
+}
+
+.projects-grid-title span {
+    color: var(--color-primary, #a3e635);
+}
+
+.projects-cards-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
+}
+
+@media (max-width: 991px) {
+    .projects-cards-right {
+        grid-template-columns: 1fr;
+    }
 }
 
 .projects-cards-right .project-item {
