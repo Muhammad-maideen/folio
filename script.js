@@ -1334,6 +1334,20 @@ document.addEventListener('DOMContentLoaded', () => {
         setActiveProject(closest);
     }
 
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveProject(entry.target);
+                }
+            });
+        }, {
+            rootMargin: '-30% 0px -45% 0px',
+            threshold: 0.01
+        });
+        cards.forEach((card) => observer.observe(card));
+    }
+
     let ticking = false;
     window.addEventListener('scroll', () => {
         if (!ticking) {
