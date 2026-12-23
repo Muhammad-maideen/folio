@@ -1361,8 +1361,7 @@ nav.navbar.validnavs .navbar-collapse.collapse button.navbar-copy-btn.copied spa
 }
 
 /* Ensure the title container always stays behind the project cards */
-.title-container,
-.title-sticky-wrapper>.container:first-of-type {
+.title-container {
     position: relative;
     z-index: 1 !important;
     pointer-events: none !important;
