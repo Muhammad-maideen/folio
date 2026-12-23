@@ -1133,7 +1133,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let observer = null;
-        if ('IntersectionObserver' in window) {
+        if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        cards.forEach((card) => {
+            ScrollTrigger.create({
+                trigger: card,
+                start: 'top 55%',
+                end: 'bottom 45%',
+                onEnter: () => setActiveProject(card),
+                onEnterBack: () => setActiveProject(card)
+            });
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
             observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting && !hasDropped) {
@@ -1332,6 +1345,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         setActiveProject(closest);
+    }
+
+    if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        cards.forEach((card) => {
+            ScrollTrigger.create({
+                trigger: card,
+                start: 'top 55%',
+                end: 'bottom 45%',
+                onEnter: () => setActiveProject(card),
+                onEnterBack: () => setActiveProject(card)
+            });
+        });
     }
 
     if ('IntersectionObserver' in window) {
