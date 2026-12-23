@@ -1383,3 +1383,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setActiveProject(cards[0]);
 })();
+
+// Animate LATEST WORK title on scroll (y: 90, opacity: 0, filter: blur(12px))
+document.addEventListener('DOMContentLoaded', () => {
+    const gridTitle = document.querySelector('.projects-grid-title');
+    if (gridTitle && window.gsap && window.ScrollTrigger) {
+        gsap.fromTo(
+            gridTitle,
+            { y: 90, opacity: 0, filter: 'blur(12px)' },
+            {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.9,
+                ease: 'power3.out',
+                clearProps: 'transform,filter',
+                scrollTrigger: {
+                    trigger: gridTitle,
+                    start: 'top 88%',
+                    once: true
+                }
+            }
+        );
+    }
+});

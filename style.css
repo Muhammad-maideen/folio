@@ -3283,16 +3283,21 @@ img {
 }
 
 .projects-grid-title {
-    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-size: clamp(3rem, 7.5vw, 6.2rem);
     font-weight: 800;
     letter-spacing: 0.02em;
     line-height: 1;
     margin: 0 0 18px;
-    color: var(--color-heading, #ffffff);
+    color: #f3f4f6;
+    text-transform: uppercase;
 }
 
 .projects-grid-title span {
-    color: var(--color-primary, #a3e635);
+    background: linear-gradient(90deg, #b8f55b 0%, #eaffc2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #b8f55b;
 }
 
 .projects-cards-right {
