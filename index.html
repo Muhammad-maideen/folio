@@ -576,506 +576,601 @@
             </div>
         </div>
     </div>
-    <div id="projects"
-        class="project-style-one-area title-sticky-wrapper bg-gray projects-section-padding">
-        <div class="container title-container">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <div class="large-heading title-sticky">
-                        <h1>Latest <span>Work</span></h1>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container cards-container">
-            <div class="row mb-3">
-                <div class="col-12 text-center">
-                    <div class="project-filter-nav" role="group" aria-label="Filter projects by technology">
-                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (14)</button>
-                        <button type="button" class="filter-btn" data-filter="react" aria-pressed="false">React.js &amp; Tailwind</button>
-                        <button type="button" class="filter-btn" data-filter="shopify" aria-pressed="false">Shopify Liquid &amp; CSS</button>
-                        <button type="button" class="filter-btn" data-filter="html-css" aria-pressed="false">HTML, CSS, Bootstrap &amp;
-                            JS</button>
-                        <button type="button" class="filter-btn" data-filter="php" aria-pressed="false">PHP, CSS &amp; Bootstrap</button>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-style-one-items">
-                <div class="row g-4 g-lg-5 align-items-stretch">
-                    <div class="col-lg-6 col-md-6 project-item" data-category="react">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://alrizq.vercel.app/" target="_blank"
-                                        rel="noopener noreferrer">Restaurant POS <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://alrizq.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">React.js</a></li>
-                                    <li><a href="https://alrizq.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Tailwind CSS</a></li>
-                                    <li><a href="https://alrizq.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">POS System</a></li>
-                                </ul>
+    <div id="projects" class="project-style-one-area title-sticky-wrapper bg-gray projects-section-padding">
+        <div class="container">
+            <div class="projects-split-layout">
+                <!-- Left Sticky Panel -->
+                <aside class="projects-sticky-left">
+                    <div class="projects-sticky-inner">
+                        <div class="projects-eyebrow">
+                            <span class="sub-title mb-0">LATEST WORK</span>
+                        </div>
+                        <h2 class="projects-main-heading">Selected <span>Projects</span></h2>
+
+                        <div class="project-filter-nav" role="group" aria-label="Filter projects by technology">
+                            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (18)</button>
+                            <button type="button" class="filter-btn" data-filter="react" aria-pressed="false">React.js &amp; Tailwind</button>
+                            <button type="button" class="filter-btn" data-filter="shopify" aria-pressed="false">Shopify</button>
+                            <button type="button" class="filter-btn" data-filter="html-css" aria-pressed="false">HTML, CSS &amp; JS</button>
+                            <button type="button" class="filter-btn" data-filter="php" aria-pressed="false">PHP</button>
+                        </div>
+
+                        <div class="projects-active-meta" id="projectsActiveMeta">
+                            <div class="projects-active-number" id="activeProjectNumber">01</div>
+                            <h3 class="projects-active-title" id="activeProjectTitle">Restaurant POS</h3>
+                            <ul class="projects-active-tags" id="activeProjectTags">
+                                <li>React.js</li>
+                                <li>Tailwind CSS</li>
+                                <li>POS System</li>
+                            </ul>
+                            <div class="projects-active-actions">
+                                <a href="https://alrizq.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    class="btn-style-one projects-live-btn" id="activeProjectBtn">
+                                    Visit Live Site <i class="fas fa-arrow-right ms-2"></i>
+                                </a>
                             </div>
-                            <div class="thumb">
-                                <a href="https://alrizq.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        </div>
+
+                        <div class="projects-progress-track" aria-hidden="true">
+                            <div class="projects-progress-fill" id="projectsProgressFill"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Scrolling Project Cards -->
+                <div class="projects-cards-right portfolio-style-one-items">
+                    <!-- 01: Restaurant POS -->
+                    <article class="project-item" data-category="react" data-index="01"
+                        data-title="Restaurant POS" data-url="https://alrizq.vercel.app/"
+                        data-tags="React.js,Tailwind CSS,POS System">
+                        <a href="https://alrizq.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Restaurant POS - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
                                     <img alt="Restaurant POS" loading="lazy" width="800" height="750" decoding="async"
                                         src="assets/img/projects/alrizq-pos.jpg" />
-                                </a>
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">01</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">01 &bull; REACT.JS</span>
+                                    <h3>Restaurant POS</h3>
+                                    <p class="case-study-text">Built a fast, touch-friendly point-of-sale web application for restaurant order management, table billing, and real-time cart calculations with a clean Tailwind CSS interface.</p>
+                                    <ul class="case-tags">
+                                        <li>React.js</li>
+                                        <li>Tailwind CSS</li>
+                                        <li>POS System</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="react">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://vishakaherbs.com/" target="_blank"
-                                        rel="noopener noreferrer">Vishaka Herbs <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://vishakaherbs.com/" target="_blank"
-                                            rel="noopener noreferrer">React.js</a></li>
-                                    <li><a href="https://vishakaherbs.com/" target="_blank"
-                                            rel="noopener noreferrer">Tailwind CSS</a></li>
-                                    <li><a href="https://vishakaherbs.com/" target="_blank"
-                                            rel="noopener noreferrer">REST APIs</a></li>
-                                    <li><a href="https://vishakaherbs.com/" target="_blank"
-                                            rel="noopener noreferrer">GSAP</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://vishakaherbs.com/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Vishaka Herbs" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/vishaka-herbs.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="react">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://mastergolfclub.com/" target="_blank"
-                                        rel="noopener noreferrer">Master Golf Club <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://mastergolfclub.com/" target="_blank"
-                                            rel="noopener noreferrer">React.js</a></li>
-                                    <li><a href="https://mastergolfclub.com/" target="_blank"
-                                            rel="noopener noreferrer">Tailwind CSS</a></li>
-                                    <li><a href="https://mastergolfclub.com/" target="_blank"
-                                            rel="noopener noreferrer">Modern UI</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://mastergolfclub.com/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Master Golf Club" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/master-golf-club.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="react">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://stiqsit.com/" target="_blank" rel="noopener noreferrer">Stiqsit <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://stiqsit.com/" target="_blank"
-                                            rel="noopener noreferrer">React.js</a></li>
-                                    <li><a href="https://stiqsit.com/" target="_blank"
-                                            rel="noopener noreferrer">Tailwind CSS</a></li>
-                                    <li><a href="https://stiqsit.com/" target="_blank" rel="noopener noreferrer">Custom
-                                            Stickers</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://stiqsit.com/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Stiqsit" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/stiqsit.png" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="react">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://ibfeindia.com/" target="_blank"
-                                        rel="noopener noreferrer">IBFE India <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://ibfeindia.com/" target="_blank"
-                                            rel="noopener noreferrer">React.js</a></li>
-                                    <li><a href="https://ibfeindia.com/" target="_blank"
-                                            rel="noopener noreferrer">Tailwind CSS</a></li>
-                                    <li><a href="https://ibfeindia.com/" target="_blank"
-                                            rel="noopener noreferrer">Hooks</a></li>
-                                    <li><a href="https://ibfeindia.com/" target="_blank"
-                                            rel="noopener noreferrer">Form Submission</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://ibfeindia.com/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="IBFE India" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/ibfeindia.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="react">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://magathi-5cv6.vercel.app/" target="_blank"
-                                        rel="noopener noreferrer">Magathi Financial <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://magathi-5cv6.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">React.js</a></li>
-                                    <li><a href="https://magathi-5cv6.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Tailwind CSS</a></li>
-                                    <li><a href="https://magathi-5cv6.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Material UI</a></li>
-                                    <li><a href="https://magathi-5cv6.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Framer Motion</a></li>
-                                    <li><a href="https://magathi-5cv6.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">GSAP</a></li>
-                                    <li><a href="https://magathi-5cv6.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Recharts</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://magathi-5cv6.vercel.app/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Magathi Financial" loading="lazy" width="800" height="750"
-                                        decoding="async" src="assets/img/projects/magathi.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="react">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://ganesh-five-eosin.vercel.app/" target="_blank"
-                                        rel="noopener noreferrer">Ganesh Ceramic <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://ganesh-five-eosin.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">React.js</a></li>
-                                    <li><a href="https://ganesh-five-eosin.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Tailwind CSS</a></li>
-                                    <li><a href="https://ganesh-five-eosin.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">GSAP</a></li>
-                                    <li><a href="https://ganesh-five-eosin.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Material UI</a></li>
-                                    <li><a href="https://ganesh-five-eosin.vercel.app/" target="_blank"
-                                            rel="noopener noreferrer">Framer Motion</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://ganesh-five-eosin.vercel.app/" target="_blank"
-                                    rel="noopener noreferrer">
-                                    <img alt="Ganesh Ceramic" loading="lazy" width="800" height="750"
-                                        decoding="async" src="assets/img/projects/ganesh-ceramic.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="shopify">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://darlingmasala.com/" target="_blank"
-                                        rel="noopener noreferrer">Darling Masala <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://darlingmasala.com/" target="_blank"
-                                            rel="noopener noreferrer">Shopify Liquid</a></li>
-                                    <li><a href="https://darlingmasala.com/" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="https://darlingmasala.com/" target="_blank"
-                                            rel="noopener noreferrer">E-Commerce</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://darlingmasala.com/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Darling Masala" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/darling-masala.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="shopify">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://zstore.in/" target="_blank" rel="noopener noreferrer">Z Store (Z
-                                        Talc) <i class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://zstore.in/" target="_blank" rel="noopener noreferrer">Shopify
-                                            Liquid</a></li>
-                                    <li><a href="https://zstore.in/" target="_blank" rel="noopener noreferrer">CSS3</a>
-                                    </li>
-                                    <li><a href="https://zstore.in/" target="_blank"
-                                            rel="noopener noreferrer">E-Commerce</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://zstore.in/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Z Store (Z Talc)" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/z-talc.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="shopify">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://jingagold.com/" target="_blank" rel="noopener noreferrer">Jinga
-                                        Gold <i class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://jingagold.com/" target="_blank"
-                                            rel="noopener noreferrer">Shopify Liquid</a></li>
-                                    <li><a href="https://jingagold.com/" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="https://jingagold.com/" target="_blank"
-                                            rel="noopener noreferrer">E-Commerce</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://jingagold.com/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Jinga Gold" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/jinga-gold.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="shopify">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="http://kamabaan.com/" target="_blank" rel="noopener noreferrer">Kama Baan
-                                        <i class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="http://kamabaan.com/" target="_blank" rel="noopener noreferrer">Shopify
-                                            Liquid</a></li>
-                                    <li><a href="http://kamabaan.com/" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="http://kamabaan.com/" target="_blank"
-                                            rel="noopener noreferrer">E-Commerce</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="http://kamabaan.com/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Kama Baan" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/kama-baan.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="html-css">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://aimac.io/" target="_blank" rel="noopener noreferrer">AIMAC <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://aimac.io/" target="_blank" rel="noopener noreferrer">HTML5</a>
-                                    </li>
-                                    <li><a href="https://aimac.io/" target="_blank" rel="noopener noreferrer">CSS3</a>
-                                    </li>
-                                    <li><a href="https://aimac.io/" target="_blank"
-                                            rel="noopener noreferrer">Bootstrap</a></li>
-                                    <li><a href="https://aimac.io/" target="_blank"
-                                            rel="noopener noreferrer">JavaScript</a></li>
-                                    <li><a href="https://aimac.io/" target="_blank"
-                                            rel="noopener noreferrer">GSAP</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://aimac.io/" target="_blank" rel="noopener noreferrer">
-                                    <img alt="AIMAC" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/aimac.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="html-css">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://faithtech.com.my/" target="_blank" rel="noopener noreferrer">Faith
-                                        Tech <i class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://faithtech.com.my/" target="_blank"
-                                            rel="noopener noreferrer">HTML5</a></li>
-                                    <li><a href="https://faithtech.com.my/" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="https://faithtech.com.my/" target="_blank"
-                                            rel="noopener noreferrer">Bootstrap</a></li>
-                                    <li><a href="https://faithtech.com.my/" target="_blank"
-                                            rel="noopener noreferrer">JavaScript</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://faithtech.com.my/" target="_blank" rel="noopener noreferrer">
+                        </a>
+                    </article>
+
+                    <!-- 02: Faith Tech -->
+                    <article class="project-item" data-category="react" data-index="02"
+                        data-title="Faith Tech" data-url="https://www.faithtechservices.com/"
+                        data-tags="React.js,Tailwind CSS,IT Services">
+                        <a href="https://www.faithtechservices.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Faith Tech - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
                                     <img alt="Faith Tech" loading="lazy" width="800" height="750" decoding="async"
                                         src="assets/img/projects/faith-tech.jpg" />
-                                </a>
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">02</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">02 &bull; REACT.JS</span>
+                                    <h3>Faith Tech</h3>
+                                    <p class="case-study-text">Designed and developed a modern corporate IT services platform featuring modular React components, responsive service showcases, and conversion-focused inquiry flows.</p>
+                                    <ul class="case-tags">
+                                        <li>React.js</li>
+                                        <li>Tailwind CSS</li>
+                                        <li>IT Services</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="html-css">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://lajix.com/sac-vasanth/" target="_blank"
-                                        rel="noopener noreferrer">SAC Vasanth <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://lajix.com/sac-vasanth/" target="_blank"
-                                            rel="noopener noreferrer">HTML5</a></li>
-                                    <li><a href="https://lajix.com/sac-vasanth/" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="https://lajix.com/sac-vasanth/" target="_blank"
-                                            rel="noopener noreferrer">Bootstrap</a></li>
-                                    <li><a href="https://lajix.com/sac-vasanth/" target="_blank"
-                                            rel="noopener noreferrer">JavaScript</a></li>
-                                    <li><a href="https://lajix.com/sac-vasanth/" target="_blank"
-                                            rel="noopener noreferrer">GSAP</a></li>
-                                </ul>
+                        </a>
+                    </article>
+
+                    <!-- 03: AIMAC -->
+                    <article class="project-item" data-category="react" data-index="03"
+                        data-title="AIMAC" data-url="https://aimac-nine.vercel.app/"
+                        data-tags="React.js,Tailwind CSS,Web App">
+                        <a href="https://aimac-nine.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="AIMAC - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="AIMAC" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/aimac.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">03</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">03 &bull; REACT.JS</span>
+                                    <h3>AIMAC</h3>
+                                    <p class="case-study-text">Engineered a responsive React web application with structured navigation, clean visual hierarchy, and fast client-side routing tailored for seamless user engagement.</p>
+                                    <ul class="case-tags">
+                                        <li>React.js</li>
+                                        <li>Tailwind CSS</li>
+                                        <li>Web App</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
                             </div>
-                            <div class="thumb">
-                                <a href="https://lajix.com/sac-vasanth/" target="_blank" rel="noopener noreferrer">
+                        </a>
+                    </article>
+
+                    <!-- 04: Stiqsit -->
+                    <article class="project-item" data-category="react" data-index="04"
+                        data-title="Stiqsit" data-url="https://stiqsit.com/"
+                        data-tags="React.js,Tailwind CSS,Custom Stickers">
+                        <a href="https://stiqsit.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Stiqsit - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Stiqsit" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/stiqsit.png" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">04</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">04 &bull; REACT.JS</span>
+                                    <h3>Stiqsit</h3>
+                                    <p class="case-study-text">Created an interactive custom sticker storefront experience with vibrant product previews, responsive grid layouts, and smooth browsing across desktop and mobile.</p>
+                                    <ul class="case-tags">
+                                        <li>React.js</li>
+                                        <li>Tailwind CSS</li>
+                                        <li>Custom Stickers</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 05: IBFE India -->
+                    <article class="project-item" data-category="react" data-index="05"
+                        data-title="IBFE India" data-url="https://ibfeindia.com/"
+                        data-tags="React.js,Tailwind CSS,Hooks,Form Submission">
+                        <a href="https://ibfeindia.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="IBFE India - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="IBFE India" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/ibfeindia.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">05</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">05 &bull; REACT.JS</span>
+                                    <h3>IBFE India</h3>
+                                    <p class="case-study-text">Built the International Biryani Festival &amp; Expo portal in React.js using custom hooks for state management and validated exhibitor/visitor form submissions.</p>
+                                    <ul class="case-tags">
+                                        <li>React.js</li>
+                                        <li>Tailwind CSS</li>
+                                        <li>Hooks</li>
+                                        <li>Form Submission</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 06: Magathi Financial -->
+                    <article class="project-item" data-category="react" data-index="06"
+                        data-title="Magathi Financial" data-url="https://magathi-5cv6.vercel.app/"
+                        data-tags="React.js,Tailwind CSS,Material UI,Framer Motion,GSAP,Recharts">
+                        <a href="https://magathi-5cv6.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Magathi Financial - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Magathi Financial" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/magathi.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">06</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">06 &bull; REACT.JS</span>
+                                    <h3>Magathi Financial</h3>
+                                    <p class="case-study-text">Developed a wealth &amp; mutual fund advisory platform combining Material UI components, Recharts data visualizations, and fluid GSAP &amp; Framer Motion animations.</p>
+                                    <ul class="case-tags">
+                                        <li>React.js</li>
+                                        <li>Tailwind CSS</li>
+                                        <li>Material UI</li>
+                                        <li>Framer Motion</li>
+                                        <li>GSAP</li>
+                                        <li>Recharts</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 07: Ganesh Ceramic -->
+                    <article class="project-item" data-category="react" data-index="07"
+                        data-title="Ganesh Ceramic" data-url="https://ganesh-five-eosin.vercel.app/"
+                        data-tags="React.js,Tailwind CSS,GSAP,Material UI,Framer Motion">
+                        <a href="https://ganesh-five-eosin.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Ganesh Ceramic - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Ganesh Ceramic" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/ganesh-ceramic.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">07</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">07 &bull; REACT.JS</span>
+                                    <h3>Ganesh Ceramic</h3>
+                                    <p class="case-study-text">Crafted a luxury tiles &amp; sanitaryware showroom experience featuring interactive slab collections, GSAP &amp; Framer Motion transitions, and quote request workflows.</p>
+                                    <ul class="case-tags">
+                                        <li>React.js</li>
+                                        <li>Tailwind CSS</li>
+                                        <li>GSAP</li>
+                                        <li>Material UI</li>
+                                        <li>Framer Motion</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 08: Darling Masala -->
+                    <article class="project-item" data-category="shopify" data-index="08"
+                        data-title="Darling Masala" data-url="https://darlingmasala.com/"
+                        data-tags="Shopify,Liquid,CSS3">
+                        <a href="https://darlingmasala.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Darling Masala - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Darling Masala" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/darling-masala.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">08</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">08 &bull; SHOPIFY</span>
+                                    <h3>Darling Masala</h3>
+                                    <p class="case-study-text">Customized a high-converting Shopify storefront with Liquid templates, custom CSS3 product cards, and mobile-first checkout optimization for an authentic spice brand.</p>
+                                    <ul class="case-tags">
+                                        <li>Shopify</li>
+                                        <li>Liquid</li>
+                                        <li>CSS3</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 09: Vishaka Herbs -->
+                    <article class="project-item" data-category="shopify" data-index="09"
+                        data-title="Vishaka Herbs" data-url="https://vishakaherbs.com/"
+                        data-tags="Shopify,Liquid,CSS3">
+                        <a href="https://vishakaherbs.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Vishaka Herbs - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Vishaka Herbs" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/vishaka-herbs.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">09</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">09 &bull; SHOPIFY</span>
+                                    <h3>Vishaka Herbs</h3>
+                                    <p class="case-study-text">Built an Ayurvedic &amp; herbal wellness e-commerce store on Shopify using custom Liquid sections, clean typography, and streamlined collection filtering.</p>
+                                    <ul class="case-tags">
+                                        <li>Shopify</li>
+                                        <li>Liquid</li>
+                                        <li>CSS3</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 10: Kama Baan -->
+                    <article class="project-item" data-category="shopify" data-index="10"
+                        data-title="Kama Baan" data-url="https://kamabaan.com/"
+                        data-tags="Shopify,Liquid,CSS3">
+                        <a href="https://kamabaan.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Kama Baan - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Kama Baan" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/kama-baan.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">10</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">10 &bull; SHOPIFY</span>
+                                    <h3>Kama Baan</h3>
+                                    <p class="case-study-text">Developed a D2C Shopify storefront with custom Liquid blocks, responsive product galleries, and fast-loading CSS3 styling for seamless mobile shopping.</p>
+                                    <ul class="case-tags">
+                                        <li>Shopify</li>
+                                        <li>Liquid</li>
+                                        <li>CSS3</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 11: Reehaa Herbal -->
+                    <article class="project-item" data-category="shopify" data-index="11"
+                        data-title="Reehaa Herbal" data-url="https://reehaaherbal.com/"
+                        data-tags="Shopify,Liquid,CSS3">
+                        <a href="https://reehaaherbal.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Reehaa Herbal - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Reehaa Herbal" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/reehaa-herbal.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">11</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">11 &bull; SHOPIFY</span>
+                                    <h3>Reehaa Herbal</h3>
+                                    <p class="case-study-text">Delivered a tailored Shopify theme customization for Reehaa Herbal with structured product storytelling, custom CSS3 polish, and intuitive cart UX.</p>
+                                    <ul class="case-tags">
+                                        <li>Shopify</li>
+                                        <li>Liquid</li>
+                                        <li>CSS3</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 12: Master Golf Club -->
+                    <article class="project-item" data-category="html-css" data-index="12"
+                        data-title="Master Golf Club" data-url="https://mastergolfclub.in/"
+                        data-tags="HTML5,CSS3,Bootstrap,JavaScript">
+                        <a href="https://mastergolfclub.in/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Master Golf Club - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Master Golf Club" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/master-golf-club.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">12</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">12 &bull; HTML / CSS / JS</span>
+                                    <h3>Master Golf Club</h3>
+                                    <p class="case-study-text">Designed a prestige golf club website with full-bleed hero imagery, membership &amp; login portals, and responsive Bootstrap grid architecture.</p>
+                                    <ul class="case-tags">
+                                        <li>HTML5</li>
+                                        <li>CSS3</li>
+                                        <li>Bootstrap</li>
+                                        <li>JavaScript</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 13: Jinga Gold -->
+                    <article class="project-item" data-category="html-css" data-index="13"
+                        data-title="Jinga Gold" data-url="https://jingagold.com/"
+                        data-tags="HTML5,CSS3,Bootstrap,JavaScript">
+                        <a href="https://jingagold.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Jinga Gold - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Jinga Gold" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/jinga-gold.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">13</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">13 &bull; HTML / CSS / JS</span>
+                                    <h3>Jinga Gold</h3>
+                                    <p class="case-study-text">Built a responsive brand showcase website using HTML5, CSS3, and Bootstrap with interactive JavaScript sections and crisp product presentation.</p>
+                                    <ul class="case-tags">
+                                        <li>HTML5</li>
+                                        <li>CSS3</li>
+                                        <li>Bootstrap</li>
+                                        <li>JavaScript</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 14: Z Talc -->
+                    <article class="project-item" data-category="html-css" data-index="14"
+                        data-title="Z Talc" data-url="https://ztalc.com/"
+                        data-tags="HTML5,CSS3,Bootstrap,JavaScript">
+                        <a href="https://ztalc.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Z Talc - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
+                                    <img alt="Z Talc" loading="lazy" width="800" height="750" decoding="async"
+                                        src="assets/img/projects/z-talc.jpg" />
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">14</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">14 &bull; HTML / CSS / JS</span>
+                                    <h3>Z Talc</h3>
+                                    <p class="case-study-text">Created a sleek corporate &amp; product landing site for Z Talc with Bootstrap responsiveness, custom CSS3 styling, and interactive JS components.</p>
+                                    <ul class="case-tags">
+                                        <li>HTML5</li>
+                                        <li>CSS3</li>
+                                        <li>Bootstrap</li>
+                                        <li>JavaScript</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- 15: SAC Vasanth -->
+                    <article class="project-item" data-category="html-css" data-index="15"
+                        data-title="SAC Vasanth" data-url="http://sacvasanth.com/"
+                        data-tags="HTML5,CSS3,Bootstrap,JavaScript">
+                        <a href="http://sacvasanth.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="SAC Vasanth - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
                                     <img alt="SAC Vasanth" loading="lazy" width="800" height="750" decoding="async"
                                         src="assets/img/projects/sac-vasanth.jpg" />
-                                </a>
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">15</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">15 &bull; HTML / CSS / JS</span>
+                                    <h3>SAC Vasanth</h3>
+                                    <p class="case-study-text">Developed a clean, mobile-responsive portfolio and business website featuring structured service blocks and smooth JavaScript interactions.</p>
+                                    <ul class="case-tags">
+                                        <li>HTML5</li>
+                                        <li>CSS3</li>
+                                        <li>Bootstrap</li>
+                                        <li>JavaScript</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="html-css">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://reehaa.in" target="_blank" rel="noopener noreferrer">Reeha
-                                        Herbals <i class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://reehaa.in" target="_blank"
-                                            rel="noopener noreferrer">HTML5</a></li>
-                                    <li><a href="https://reehaa.in" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="https://reehaa.in" target="_blank"
-                                            rel="noopener noreferrer">Bootstrap</a></li>
-                                    <li><a href="https://reehaa.in" target="_blank"
-                                            rel="noopener noreferrer">JavaScript</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://reehaa.in" target="_blank" rel="noopener noreferrer">
-                                    <img alt="Reeha Herbals" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/reehaa-herbals.jpg" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="php">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://royalstay.org/" target="_blank" rel="noopener noreferrer">Royal
-                                        Stay <i class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://royalstay.org/" target="_blank"
-                                            rel="noopener noreferrer">PHP</a></li>
-                                    <li><a href="https://royalstay.org/" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="https://royalstay.org/" target="_blank"
-                                            rel="noopener noreferrer">Bootstrap</a></li>
-                                    <li><a href="https://royalstay.org/" target="_blank"
-                                            rel="noopener noreferrer">JavaScript</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://royalstay.org/" target="_blank" rel="noopener noreferrer">
+                        </a>
+                    </article>
+
+                    <!-- 16: Royal Stay -->
+                    <article class="project-item" data-category="php" data-index="16"
+                        data-title="Royal Stay" data-url="https://royalstay.org/"
+                        data-tags="PHP,CSS3,Bootstrap,JavaScript">
+                        <a href="https://royalstay.org/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Royal Stay - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
                                     <img alt="Royal Stay" loading="lazy" width="800" height="750" decoding="async"
                                         src="assets/img/projects/royal-stay.jpg" />
-                                </a>
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">16</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">16 &bull; PHP</span>
+                                    <h3>Royal Stay</h3>
+                                    <p class="case-study-text">Built a hospitality &amp; accommodation booking website backed by PHP, featuring room showcases, inquiry forms, and responsive Bootstrap layouts.</p>
+                                    <ul class="case-tags">
+                                        <li>PHP</li>
+                                        <li>CSS3</li>
+                                        <li>Bootstrap</li>
+                                        <li>JavaScript</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="php">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="http://yugasarees.com/" target="_blank" rel="noopener noreferrer">Yuga
-                                        Sarees <i class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="http://yugasarees.com/" target="_blank"
-                                            rel="noopener noreferrer">PHP</a></li>
-                                    <li><a href="http://yugasarees.com/" target="_blank"
-                                            rel="noopener noreferrer">CSS3</a></li>
-                                    <li><a href="http://yugasarees.com/" target="_blank"
-                                            rel="noopener noreferrer">Bootstrap</a></li>
-                                    <li><a href="http://yugasarees.com/" target="_blank"
-                                            rel="noopener noreferrer">JavaScript</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="http://yugasarees.com/" target="_blank" rel="noopener noreferrer">
+                        </a>
+                    </article>
+
+                    <!-- 17: Yuga Sarees -->
+                    <article class="project-item" data-category="php" data-index="17"
+                        data-title="Yuga Sarees" data-url="http://yugasarees.com/"
+                        data-tags="PHP,CSS3,Bootstrap,JavaScript">
+                        <a href="http://yugasarees.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Yuga Sarees - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
                                     <img alt="Yuga Sarees" loading="lazy" width="800" height="750" decoding="async"
                                         src="assets/img/projects/yuga-sarees.jpg" />
-                                </a>
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">17</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">17 &bull; PHP</span>
+                                    <h3>Yuga Sarees</h3>
+                                    <p class="case-study-text">Engineered a traditional saree catalog &amp; boutique website with PHP backend integration, elegant visual galleries, and mobile-friendly navigation.</p>
+                                    <ul class="case-tags">
+                                        <li>PHP</li>
+                                        <li>CSS3</li>
+                                        <li>Bootstrap</li>
+                                        <li>JavaScript</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 project-item" data-category="php">
-                        <div class="portfolio-style-one">
-                            <div class="info">
-                                <h2>
-                                    <a href="https://hireonaindia.com/" target="_blank"
-                                        rel="noopener noreferrer">Hireona <i
-                                            class="fas fa-external-link-alt ms-2"></i></a>
-                                </h2>
-                                <ul class="tags">
-                                    <li><a href="https://hireonaindia.com/" target="_blank"
-                                            rel="noopener noreferrer">PHP</a></li>
-                                    <li><a href="https://hireonaindia.com/" target="_blank"
-                                            rel="noopener noreferrer">GSAP</a></li>
-                                    <li><a href="https://hireonaindia.com/" target="_blank"
-                                            rel="noopener noreferrer">JavaScript</a></li>
-                                    <li><a href="https://hireonaindia.com/" target="_blank"
-                                            rel="noopener noreferrer">Bootstrap</a></li>
-                                </ul>
-                            </div>
-                            <div class="thumb">
-                                <a href="https://hireonaindia.com/" target="_blank" rel="noopener noreferrer">
+                        </a>
+                    </article>
+
+                    <!-- 18: Hireona -->
+                    <article class="project-item" data-category="php" data-index="18"
+                        data-title="Hireona" data-url="https://hireonaindia.com/"
+                        data-tags="PHP,GSAP,JavaScript,Bootstrap">
+                        <a href="https://hireonaindia.com/" target="_blank" rel="noopener noreferrer"
+                            class="project-flip-card" aria-label="Hireona - Open live project">
+                            <div class="project-flip-inner">
+                                <div class="project-flip-front">
                                     <img alt="Hireona" loading="lazy" width="800" height="750" decoding="async"
                                         src="assets/img/projects/hireona.jpg" />
-                                </a>
+                                    <div class="project-front-overlay">
+                                        <span class="project-front-num">18</span>
+                                        <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
+                                    </div>
+                                </div>
+                                <div class="project-flip-back">
+                                    <span class="case-badge">18 &bull; PHP</span>
+                                    <h3>Hireona</h3>
+                                    <p class="case-study-text">Developed a video-first recruitment platform landing experience powered by PHP, Bootstrap, and smooth GSAP scroll &amp; hero animations.</p>
+                                    <ul class="case-tags">
+                                        <li>PHP</li>
+                                        <li>GSAP</li>
+                                        <li>JavaScript</li>
+                                        <li>Bootstrap</li>
+                                    </ul>
+                                    <span class="case-cta">Open Live Project <i class="fas fa-external-link-alt ms-2"></i></span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
+                        </a>
+                    </article>
                 </div>
             </div>
         </div>

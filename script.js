@@ -1269,3 +1269,90 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+
+// =====================================================
+// SPLIT STICKY PROJECTS SCROLL-SPY & FILTER SYNC
+// =====================================================
+(function initSplitStickyProjects() {
+    const cards = Array.from(document.querySelectorAll('.projects-cards-right .project-item'));
+    const numEl = document.getElementById('activeProjectNumber');
+    const titleEl = document.getElementById('activeProjectTitle');
+    const tagsEl = document.getElementById('activeProjectTags');
+    const btnEl = document.getElementById('activeProjectBtn');
+    const progressEl = document.getElementById('projectsProgressFill');
+
+    if (!cards.length || !numEl || !titleEl || !tagsEl || !btnEl || !progressEl) return;
+
+    function getVisibleCards() {
+        return cards.filter((card) => card.style.display !== 'none' && !card.classList.contains('is-hidden'));
+    }
+
+    function setActiveProject(card) {
+        if (!card) return;
+        const visible = getVisibleCards();
+        const idx = visible.indexOf(card);
+        const displayNum = card.getAttribute('data-index') || String(idx + 1).padStart(2, '0');
+        const title = card.getAttribute('data-title') || '';
+        const url = card.getAttribute('data-url') || '#';
+        const tags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
+
+        numEl.textContent = displayNum;
+        titleEl.textContent = title;
+        btnEl.setAttribute('href', url);
+
+        tagsEl.innerHTML = '';
+        tags.forEach((tag) => {
+            const li = document.createElement('li');
+            li.textContent = tag.trim();
+            tagsEl.appendChild(li);
+        });
+
+        if (visible.length > 0 && idx >= 0) {
+            const pct = Math.max(8, Math.round(((idx + 1) / visible.length) * 100));
+            progressEl.style.width = pct + '%';
+        }
+    }
+
+    function updateActiveOnScroll() {
+        const visible = getVisibleCards();
+        if (!visible.length) return;
+        const targetY = window.innerHeight * 0.38;
+        let closest = visible[0];
+        let minDist = Infinity;
+
+        visible.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const center = rect.top + rect.height / 2;
+            const dist = Math.abs(center - targetY);
+            if (dist < minDist) {
+                minDist = dist;
+                closest = card;
+            }
+        });
+
+        setActiveProject(closest);
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                updateActiveOnScroll();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+
+    document.querySelectorAll('.project-filter-nav .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setTimeout(() => {
+                const visible = getVisibleCards();
+                if (visible.length) setActiveProject(visible[0]);
+            }, 60);
+        });
+    });
+
+    setActiveProject(cards[0]);
+})();
