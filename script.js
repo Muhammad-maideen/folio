@@ -1407,3 +1407,80 @@ document.addEventListener('DOMContentLoaded', () => {
         );
     }
 });
+
+// Mobile Owl-Style 1-Card Project Carousel (Left/Right buttons + Filter sync)
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.querySelector('.projects-cards-right');
+    const prevBtn = document.getElementById('projectsPrevBtn');
+    const nextBtn = document.getElementById('projectsNextBtn');
+    const counterEl = document.getElementById('projectsMobileCounter');
+    if (!track || !prevBtn || !nextBtn || !counterEl) return;
+
+    let currentIdx = 0;
+
+    function getVisibleSlides() {
+        return Array.from(track.querySelectorAll('.project-item')).filter(
+            (el) => !el.classList.contains('filter-hidden') && el.style.display !== 'none'
+        );
+    }
+
+    function updateCounter(visible) {
+        const total = visible.length;
+        if (!total) {
+            counterEl.textContent = '00 / 00';
+            return;
+        }
+        const safeIdx = Math.max(0, Math.min(currentIdx, total - 1));
+        currentIdx = safeIdx;
+        counterEl.textContent = `${String(safeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+
+    function goToSlide(idx) {
+        const visible = getVisibleSlides();
+        if (!visible.length) return;
+        const total = visible.length;
+        currentIdx = ((idx % total) + total) % total;
+        const target = visible[currentIdx];
+        track.scrollTo({
+            left: target.offsetLeft - track.offsetLeft,
+            behavior: 'smooth'
+        });
+        updateCounter(visible);
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIdx - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIdx + 1));
+
+    let scrollSyncTimer = null;
+    track.addEventListener('scroll', () => {
+        clearTimeout(scrollSyncTimer);
+        scrollSyncTimer = setTimeout(() => {
+            const visible = getVisibleSlides();
+            if (!visible.length) return;
+            const trackLeft = track.scrollLeft + track.offsetLeft;
+            let bestIdx = 0;
+            let minDiff = Infinity;
+            visible.forEach((slide, i) => {
+                const diff = Math.abs(slide.offsetLeft - trackLeft);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    bestIdx = i;
+                }
+            });
+            currentIdx = bestIdx;
+            updateCounter(visible);
+        }, 80);
+    }, { passive: true });
+
+    document.querySelectorAll('.project-filter-nav .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setTimeout(() => {
+                currentIdx = 0;
+                track.scrollTo({ left: 0, behavior: 'auto' });
+                updateCounter(getVisibleSlides());
+            }, 40);
+        });
+    });
+
+    updateCounter(getVisibleSlides());
+});
