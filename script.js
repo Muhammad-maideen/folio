@@ -360,6 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
             gsap.set(heroEls, { y: 16, force3D: true });
         }
         window.playHeroEntrance = () => {
+            if (!heroEls.length) return;
             if (heroPlayed || prefersReducedMotion) {
                 gsap.set(heroEls, { clearProps: 'transform,opacity' });
                 return;
@@ -432,8 +433,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 ).join(' ');
             }
 
-            if (typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
-                gsap.from(heading.querySelectorAll('.split-word-inner'), {
+            const splitWords = heading.querySelectorAll('.split-word-inner');
+            if (typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion && splitWords.length) {
+                gsap.from(splitWords, {
                     y: '100%',
                     opacity: 0,
                     duration: 0.72,
@@ -556,8 +558,13 @@ document.addEventListener('DOMContentLoaded', () => {
             projectRevealTweens = [];
 
             const allCards = Array.from(document.querySelectorAll('.project-item'));
-            gsap.set(allCards, { clearProps: 'transform,opacity' });
-            gsap.set(document.querySelectorAll('.portfolio-style-one'), { clearProps: 'transform,opacity' });
+            if (allCards.length) {
+                gsap.set(allCards, { clearProps: 'transform,opacity' });
+            }
+            const portfolioStyleEls = document.querySelectorAll('.portfolio-style-one');
+            if (portfolioStyleEls.length) {
+                gsap.set(portfolioStyleEls, { clearProps: 'transform,opacity' });
+            }
 
             const visibleCards = allCards.filter(
                 item => !item.classList.contains('filter-hidden') && item.style.display !== 'none'
