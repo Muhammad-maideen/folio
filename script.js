@@ -1160,9 +1160,9 @@ document.addEventListener('DOMContentLoaded', () => {
         triggerDropOnCenter();
     }
 
-    // Lazy-load Matter.js (81.5 KB) only when #tools-stage approaches the viewport
+    // Lazy-load Matter.js (81.5 KB) only when #toolsPhysicsStage approaches the viewport
     (function lazyInitToolsPhysics() {
-        const toolsStageEl = document.getElementById('tools-stage');
+        const toolsStageEl = document.getElementById('toolsPhysicsStage');
         if (!toolsStageEl) return;
 
         let loaded = false;
@@ -1187,7 +1187,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     io.disconnect();
                     boot();
                 }
-            }, { rootMargin: '500px 0px' });
+            }, { rootMargin: '600px 0px' });
             io.observe(toolsStageEl);
         } else {
             boot();
