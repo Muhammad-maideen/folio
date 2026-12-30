@@ -3681,3 +3681,60 @@ img {
         font-size: 10px;
     }
 }
+
+/* Curly Arrow Reopen Handle on Collapsed Resume Pill */
+.resume-pill-reopen {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 2px 4px 2px 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.resume-pill-reopen img {
+    width: 26px;
+    height: auto;
+    display: block;
+    transform: rotate(180deg);
+    animation: resumeArrowNudge 1.6s ease-in-out infinite;
+}
+
+.floating-resume-pill.is-collapsed {
+    transform: translate(0, -50%);
+    padding: 8px 10px 8px 12px;
+}
+
+.floating-resume-pill.is-collapsed:hover {
+    transform: translate(-4px, -50%);
+}
+
+.floating-resume-pill.is-collapsed .resume-pill-reopen {
+    display: inline-flex;
+}
+
+.floating-resume-pill.is-collapsed .resume-pill-download,
+.floating-resume-pill.is-collapsed .resume-pill-close {
+    display: none;
+}
+
+@keyframes resumeArrowNudge {
+    0%, 100% {
+        transform: rotate(180deg) translateX(0);
+    }
+    50% {
+        transform: rotate(180deg) translateX(-4px);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .resume-pill-reopen img {
+        width: 22px;
+    }
+
+    .floating-resume-pill.is-collapsed {
+        padding: 7px 8px 7px 10px;
+    }
+}

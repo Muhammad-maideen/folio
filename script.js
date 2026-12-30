@@ -1540,6 +1540,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     const pill = document.getElementById('floatingResumePill');
     const closeBtn = document.getElementById('resumePillClose');
+    const reopenBtn = document.getElementById('resumePillReopen');
     const downloadLink = document.getElementById('resumePillDownload');
     if (!pill || !closeBtn || !downloadLink) return;
 
@@ -1548,6 +1549,14 @@ document.addEventListener('DOMContentLoaded', () => {
         e.stopPropagation();
         pill.classList.add('is-collapsed');
     });
+
+    if (reopenBtn) {
+        reopenBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            pill.classList.remove('is-collapsed');
+        });
+    }
 
     pill.addEventListener('click', (e) => {
         if (pill.classList.contains('is-collapsed')) {
