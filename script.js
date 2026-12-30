@@ -95,19 +95,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Smooth all-sides zoom animated in GSAP from small to full-screen
                 tl.to(preloaderImg, {
                     scale: 1.25,
-                    duration: 1.6,
+                    duration: 0.65,
                     ease: 'power2.inOut'
                 })
-                    .set(preloader, { pointerEvents: 'none' }, '-=0.5')
+                    .set(preloader, { pointerEvents: 'none' }, '-=0.25')
                     .to(preloader, {
                         opacity: 0,
-                        duration: 0.65,
+                        duration: 0.35,
                         ease: 'power2.out'
-                    }, '-=0.5'); // Seamless fade out as it reaches fullscreen
+                    }, '-=0.25'); // Seamless fade out as it reaches fullscreen
             } else {
-                preloader.style.transition = 'opacity 0.8s ease';
+                preloader.style.transition = 'opacity 0.4s ease';
                 preloader.style.opacity = '0';
-                setTimeout(onCompleteHandler, 800);
+                setTimeout(onCompleteHandler, 400);
             }
         };
 
@@ -152,13 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // 4. Click / tap anywhere as instant trigger
         preloader.addEventListener('click', triggerZoomIntro);
 
-        // 5. Instant dismiss for reduced motion, or gentle fallback after 2.5 seconds
+        // 5. Instant dismiss for reduced motion, or fast fallback for snappy LCP
         const prefersReducedPreloader = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         setTimeout(() => {
             if (!isZooming) {
                 triggerZoomIntro();
             }
-        }, prefersReducedPreloader ? 150 : 2500);
+        }, prefersReducedPreloader ? 50 : 350);
     }
 
     // 3. Sticky Navbar & Scroll-to-Top Button

@@ -24,17 +24,23 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png" />
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="assets/img/favicon.png" />
-    <link rel="preload" as="image" href="assets/img/loader.jpg" />
+    <link rel="preload" as="image" href="assets/img/loader.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="assets/vendor/static/media/5c8bbc89ca099f34-s.p.2d479lx_51mgt.woff2" crossorigin />
     <!-- Local Fonts (Urbanist & Playfair Display) -->
     <link rel="stylesheet" href="assets/vendor/fonts.css" />
-    <!-- Icons: FontAwesome & ValidThemes Icons (Local) -->
-    <link rel="stylesheet" href="assets/vendor/static/chunks/0kqlfwpgici5h.css" />
-    <link rel="stylesheet" href="assets/vendor/static/chunks/14yhj7sj51-vr.css" />
+    <!-- Icons: FontAwesome & ValidThemes Icons (Async non-blocking) -->
+    <link rel="stylesheet" href="assets/vendor/static/chunks/0kqlfwpgici5h.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="assets/vendor/static/chunks/14yhj7sj51-vr.css" media="print" onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet" href="assets/vendor/static/chunks/0kqlfwpgici5h.css" />
+        <link rel="stylesheet" href="assets/vendor/static/chunks/14yhj7sj51-vr.css" />
+    </noscript>
     <!-- Bootstrap 5 CSS (Local) -->
     <link rel="stylesheet" href="assets/vendor/static/chunks/2qw5kvkdvobi_.css" />
     <!-- Core Theme CSS -->
     <link rel="stylesheet" href="assets/vendor/static/chunks/2l5o73dfwbn7-.css" />
-    <link rel="stylesheet" href="assets/vendor/static/chunks/098fd_vlfnrs7.css" />
+    <link rel="stylesheet" href="assets/vendor/static/chunks/098fd_vlfnrs7.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="assets/vendor/static/chunks/098fd_vlfnrs7.css" /></noscript>
     <link rel="stylesheet" href="style/style.css" />
     <!-- Local Portfolio Enhancements -->
     <link rel="stylesheet" href="style.css" />
@@ -62,7 +68,7 @@
 <body class="bg-dark text-light">
     <!-- Preloader (Small to Fullscreen Intro) -->
     <div id="preloader" role="button" tabindex="0" aria-label="Click or scroll to enter portfolio">
-        <img src="assets/img/loader.jpg" alt="Mohammed Maideen" class="preloader-fullscreen-img" />
+        <img src="assets/img/loader.webp" alt="Mohammed Maideen" width="960" height="717" fetchpriority="high" decoding="sync" class="preloader-fullscreen-img" />
         <div class="preloader-enter-hint">
             <span>Scroll Down</span>
             <i class="fas fa-arrow-down" aria-hidden="true"></i>
@@ -204,7 +210,7 @@
                 <div class="row align-items-center">
                     <div class="col-xl-8 col-lg-7">
                         <h2>Building High-Performance <br class="d-none d-sm-inline" /><img alt="star icon"
-                                loading="lazy" width="54" height="54" decoding="async" src="assets/img/icon/star.png" />
+                                loading="lazy" width="115" height="111" decoding="async" src="assets/img/icon/star.webp" />
                             <strong>Modern Web Apps</strong>
                         </h2>
                     </div>
@@ -295,8 +301,8 @@
                         <!-- Left: Mohammed Maideen Portrait -->
                         <div class="icon about-author-thumb">
                             <div class="about-img-frame">
-                                <img alt="Mohammed Maideen - Frontend Developer" loading="lazy" width="681"
-                                    height="1024" decoding="async" src="assets/img/about/maideen-portrait.webp" />
+                                <img alt="Mohammed Maideen - Frontend Developer" loading="lazy" width="640"
+                                    height="790" decoding="async" src="assets/img/about/maideen-portrait.webp" />
                             </div>
                         </div>
                         <!-- Center: About Content -->
@@ -471,7 +477,7 @@
                             <div class="services-style-one-item">
                                 <div class="icon">
                                     <img alt="" loading="lazy" width="80" height="80" decoding="async"
-                                        src="assets/img/icon/1.png" />
+                                        src="assets/img/icon/1.webp" />
                                 </div>
                                 <div class="info">
                                     <h2><a href="#services">React.js &amp; Modern Web Apps</a></h2>
@@ -484,8 +490,8 @@
                         <div class="card-item">
                             <div class="services-style-one-item">
                                 <div class="icon">
-                                    <img alt="" loading="lazy" width="80" height="80" decoding="async"
-                                        src="assets/img/icon/2.png" />
+                                    <img alt="" loading="lazy" width="100" height="72" decoding="async"
+                                        src="assets/img/icon/2.webp" />
                                 </div>
                                 <div class="info">
                                     <h2><a href="#services">Tailwind CSS &amp; Responsive UI</a></h2>
@@ -498,8 +504,8 @@
                         <div class="card-item">
                             <div class="services-style-one-item">
                                 <div class="icon">
-                                    <img alt="" loading="lazy" width="80" height="80" decoding="async"
-                                        src="assets/img/icon/3.png" />
+                                    <img alt="" loading="lazy" width="241" height="166" decoding="async"
+                                        src="assets/img/icon/3.webp" />
                                 </div>
                                 <div class="info">
                                     <h2><a href="#services">REST APIs &amp; Payment Gateways</a></h2>
@@ -512,8 +518,8 @@
                         <div class="card-item">
                             <div class="services-style-one-item">
                                 <div class="icon">
-                                    <img alt="" loading="lazy" width="80" height="80" decoding="async"
-                                        src="assets/img/icon/4.png" />
+                                    <img alt="" loading="lazy" width="174" height="188" decoding="async"
+                                        src="assets/img/icon/4.webp" />
                                 </div>
                                 <div class="info">
                                     <h2><a href="#services">Performance &amp; Reusable UI</a></h2>
@@ -635,8 +641,8 @@
                             class="project-flip-card" aria-label="Alriz Dum Biryani - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Alriz Dum Biryani" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/alriz-biryani.jpg" />
+                                    <img alt="Alriz Dum Biryani" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/alriz-biryani.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">01</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -672,8 +678,8 @@
                             class="project-flip-card" aria-label="Magathi Financial - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Magathi Financial" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/magathi.jpg" />
+                                    <img alt="Magathi Financial" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/magathi.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">06</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -705,8 +711,8 @@
                             class="project-flip-card" aria-label="Ganesh Ceramic - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Ganesh Ceramic" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/ganesh-ceramic.jpg" />
+                                    <img alt="Ganesh Ceramic" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/ganesh-ceramic.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">07</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -738,8 +744,8 @@
                             class="project-flip-card" aria-label="Vishaka Herbs - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Vishaka Herbs" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/vishaka-herbs.jpg" />
+                                    <img alt="Vishaka Herbs" loading="lazy" width="536" height="587" decoding="async"
+                                        src="assets/img/projects/vishaka-herbs.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">09</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -769,8 +775,8 @@
                             class="project-flip-card" aria-label="Z Talc - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Z Talc" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/z-talc.jpg" />
+                                    <img alt="Z Talc" loading="lazy" width="536" height="587" decoding="async"
+                                        src="assets/img/projects/z-talc.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">14</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -801,8 +807,8 @@
                             class="project-flip-card" aria-label="Darling Masala - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Darling Masala" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/darling-masala.jpg" />
+                                    <img alt="Darling Masala" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/darling-masala.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">08</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -833,8 +839,8 @@
                             class="project-flip-card" aria-label="Jinga Gold - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Jinga Gold" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/jinga-gold.jpg" />
+                                    <img alt="Jinga Gold" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/jinga-gold.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">13</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -865,8 +871,8 @@
                             class="project-flip-card" aria-label="Kama Baan - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Kama Baan" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/kama-baan.jpg" />
+                                    <img alt="Kama Baan" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/kama-baan.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">10</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -897,8 +903,8 @@
                             class="project-flip-card" aria-label="Master Golf Club - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Master Golf Club" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/master-golf-club.jpg" />
+                                    <img alt="Master Golf Club" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/master-golf-club.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">12</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -929,8 +935,8 @@
                             class="project-flip-card" aria-label="Senthil Hospital - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Senthil Hospital" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/senthil-hospital.jpg" />
+                                    <img alt="Senthil Hospital" loading="lazy" width="760" height="434" decoding="async"
+                                        src="assets/img/projects/senthil-hospital.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">19</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -960,8 +966,8 @@
                             class="project-flip-card" aria-label="Royal Stay - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Royal Stay" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/royal-stay.jpg" />
+                                    <img alt="Royal Stay" loading="lazy" width="760" height="512" decoding="async"
+                                        src="assets/img/projects/royal-stay.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">16</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -992,8 +998,8 @@
                             class="project-flip-card" aria-label="Hireona - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Hireona" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/hireona.jpg" />
+                                    <img alt="Hireona" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/hireona.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">18</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -1024,8 +1030,8 @@
                             class="project-flip-card" aria-label="Yuga Sarees - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Yuga Sarees" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/yuga-sarees.jpg" />
+                                    <img alt="Yuga Sarees" loading="lazy" width="536" height="587" decoding="async"
+                                        src="assets/img/projects/yuga-sarees.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">17</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -1056,8 +1062,8 @@
                             class="project-flip-card" aria-label="AIMAC - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="AIMAC" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/aimac.jpg" />
+                                    <img alt="AIMAC" loading="lazy" width="536" height="587" decoding="async"
+                                        src="assets/img/projects/aimac.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">03</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -1088,8 +1094,8 @@
                             class="project-flip-card" aria-label="Faith Tech - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Faith Tech" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/faith-tech.jpg" />
+                                    <img alt="Faith Tech" loading="lazy" width="536" height="587" decoding="async"
+                                        src="assets/img/projects/faith-tech.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">02</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -1120,8 +1126,8 @@
                             class="project-flip-card" aria-label="SAC Vasanth - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="SAC Vasanth" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/sac-vasanth.jpg" />
+                                    <img alt="SAC Vasanth" loading="lazy" width="536" height="587" decoding="async"
+                                        src="assets/img/projects/sac-vasanth.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">15</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -1152,8 +1158,8 @@
                             class="project-flip-card" aria-label="Reehaa Herbal - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Reehaa Herbal" loading="lazy" width="800" height="750" decoding="async"
-                                        src="assets/img/projects/reehaa-herbal.jpg" />
+                                    <img alt="Reehaa Herbal" loading="lazy" width="760" height="428" decoding="async"
+                                        src="assets/img/projects/reehaa-herbal.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">11</span>
                                         <span class="project-front-hint"><i class="fas fa-sync-alt"></i> Hover for Case Study</span>
@@ -1341,17 +1347,12 @@
     <button class="scroll-top-btn floating-scroll-top" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
-    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll, Matter.js (Local) -->
-    <script src="assets/vendor/gsap.min.js">
-    </script>
-    <script src="assets/vendor/ScrollTrigger.min.js">
-    </script>
-    <script src="assets/vendor/lenis.min.js">
-    </script>
-    <script src="assets/vendor/matter.min.js">
-    </script>
-    <script src="script.js">
-    </script>
+    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll, Matter.js (Local, deferred) -->
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/lenis.min.js" defer></script>
+    <script src="assets/vendor/matter.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>
