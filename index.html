@@ -38,7 +38,9 @@
     <!-- Bootstrap 5 CSS (Local) -->
     <link rel="stylesheet" href="assets/vendor/static/chunks/2qw5kvkdvobi_.css" />
     <!-- Core Theme CSS -->
-    <link rel="stylesheet" href="assets/vendor/static/chunks/2l5o73dfwbn7-.css" />
+    <style>html,body{background:#0f1012;color:#fff;margin:0}#preloader{position:fixed;inset:0;background:#101417;z-index:9999999;display:flex;align-items:center;justify-content:center;overflow:hidden}.preloader-fullscreen-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100vw;height:100vh;object-fit:cover;display:block}</style>
+    <link rel="stylesheet" href="assets/vendor/static/chunks/2l5o73dfwbn7-.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="assets/vendor/static/chunks/2l5o73dfwbn7-.css" /></noscript>
     <link rel="stylesheet" href="assets/vendor/static/chunks/098fd_vlfnrs7.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/vendor/static/chunks/098fd_vlfnrs7.css" /></noscript>
     <link rel="stylesheet" href="style/style.css" />
@@ -204,13 +206,14 @@
             </div>
         </nav>
     </header>
+    <main id="main-content">
     <div id="home" class="banner-style-one-area bg-gray">
         <div class="container">
             <div class="content">
                 <div class="row align-items-center">
                     <div class="col-xl-8 col-lg-7">
                         <h2>Building High-Performance <br class="d-none d-sm-inline" /><img alt="star icon"
-                                loading="lazy" width="115" height="111" decoding="async" src="assets/img/icon/star.webp" />
+                                width="115" height="111" decoding="async" src="assets/img/icon/star.webp" />
                             <strong>Modern Web Apps</strong>
                         </h2>
                     </div>
@@ -622,12 +625,12 @@
         <div class="container">
             <div class="projects-grid-header text-center">
                 <h2 class="projects-grid-title">LATEST <span>WORK</span></h2>
-                <div class="project-filter-nav" role="tablist" aria-label="Filter projects by category">
-                    <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-                    <button type="button" class="filter-btn" data-filter="react">React.js &amp; Tailwind</button>
-                    <button type="button" class="filter-btn" data-filter="shopify">Shopify Liquid &amp; CSS</button>
-                    <button type="button" class="filter-btn" data-filter="html">HTML, CSS, Bootstrap &amp; JS</button>
-                    <button type="button" class="filter-btn" data-filter="php">PHP, CSS &amp; Bootstrap</button>
+                <div class="project-filter-nav" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+                    <button type="button" class="filter-btn" data-filter="react" aria-pressed="false">React.js &amp; Tailwind</button>
+                    <button type="button" class="filter-btn" data-filter="shopify" aria-pressed="false">Shopify Liquid &amp; CSS</button>
+                    <button type="button" class="filter-btn" data-filter="html" aria-pressed="false">HTML, CSS, Bootstrap &amp; JS</button>
+                    <button type="button" class="filter-btn" data-filter="php" aria-pressed="false">PHP, CSS &amp; Bootstrap</button>
                 </div>
                 <div class="projects-mobile-nav" aria-label="Project carousel navigation">
                     <button type="button" class="projects-carousel-btn" id="projectsPrevBtn" aria-label="Previous project">
@@ -650,7 +653,7 @@
                             class="project-flip-card" aria-label="Alriz Dum Biryani - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Alriz Dum Biryani" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Alriz Dum Biryani" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/alriz-biryani.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">01</span>
@@ -687,7 +690,7 @@
                             class="project-flip-card" aria-label="Magathi Financial - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Magathi Financial" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Magathi Financial" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/magathi.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">06</span>
@@ -720,7 +723,7 @@
                             class="project-flip-card" aria-label="Ganesh Ceramic - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Ganesh Ceramic" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Ganesh Ceramic" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/ganesh-ceramic.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">07</span>
@@ -816,7 +819,7 @@
                             class="project-flip-card" aria-label="Darling Masala - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Darling Masala" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Darling Masala" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/darling-masala.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">08</span>
@@ -848,7 +851,7 @@
                             class="project-flip-card" aria-label="Jinga Gold - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Jinga Gold" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Jinga Gold" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/jinga-gold.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">13</span>
@@ -880,7 +883,7 @@
                             class="project-flip-card" aria-label="Kama Baan - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Kama Baan" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Kama Baan" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/kama-baan.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">10</span>
@@ -912,7 +915,7 @@
                             class="project-flip-card" aria-label="Master Golf Club - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Master Golf Club" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Master Golf Club" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/master-golf-club.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">12</span>
@@ -944,7 +947,7 @@
                             class="project-flip-card" aria-label="Senthil Hospital - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Senthil Hospital" loading="lazy" width="760" height="434" decoding="async"
+                                    <img alt="Senthil Hospital" loading="lazy" width="860" height="491" decoding="async"
                                         src="assets/img/projects/senthil-hospital.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">19</span>
@@ -975,7 +978,7 @@
                             class="project-flip-card" aria-label="Royal Stay - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Royal Stay" loading="lazy" width="760" height="512" decoding="async"
+                                    <img alt="Royal Stay" loading="lazy" width="860" height="579" decoding="async"
                                         src="assets/img/projects/royal-stay.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">16</span>
@@ -1007,7 +1010,7 @@
                             class="project-flip-card" aria-label="Hireona - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Hireona" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Hireona" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/hireona.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">18</span>
@@ -1167,7 +1170,7 @@
                             class="project-flip-card" aria-label="Reehaa Herbal - Open live project">
                             <div class="project-flip-inner">
                                 <div class="project-flip-front">
-                                    <img alt="Reehaa Herbal" loading="lazy" width="760" height="428" decoding="async"
+                                    <img alt="Reehaa Herbal" loading="lazy" width="860" height="484" decoding="async"
                                         src="assets/img/projects/reehaa-herbal.webp" />
                                     <div class="project-front-overlay">
                                         <span class="project-front-num">11</span>
@@ -1193,6 +1196,7 @@
                 </div>
         </div>
     </div>
+    </main>
     <footer id="contact" class="footer-style-two text-light overflow-hidden bg-dark">
         <div class="f-items py-5">
             <div class="container">
@@ -1356,11 +1360,10 @@
     <button class="scroll-top-btn floating-scroll-top" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
-    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll, Matter.js (Local, deferred) -->
+    <!-- Animation Libraries: GSAP 3, ScrollTrigger, Lenis Smooth Scroll (Local, deferred; Matter.js lazy-loaded on scroll) -->
     <script src="assets/vendor/gsap.min.js" defer></script>
     <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="assets/vendor/lenis.min.js" defer></script>
-    <script src="assets/vendor/matter.min.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 

@@ -95,19 +95,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Smooth all-sides zoom animated in GSAP from small to full-screen
                 tl.to(preloaderImg, {
                     scale: 1.25,
-                    duration: 0.65,
+                    duration: 0.45,
                     ease: 'power2.inOut'
                 })
-                    .set(preloader, { pointerEvents: 'none' }, '-=0.25')
+                    .set(preloader, { pointerEvents: 'none' }, '-=0.2')
                     .to(preloader, {
                         opacity: 0,
-                        duration: 0.35,
+                        duration: 0.25,
                         ease: 'power2.out'
-                    }, '-=0.25'); // Seamless fade out as it reaches fullscreen
+                    }, '-=0.2'); // Seamless fade out as it reaches fullscreen
             } else {
-                preloader.style.transition = 'opacity 0.4s ease';
+                preloader.style.transition = 'opacity 0.3s ease';
                 preloader.style.opacity = '0';
-                setTimeout(onCompleteHandler, 400);
+                setTimeout(onCompleteHandler, 300);
             }
         };
 
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!isZooming) {
                 triggerZoomIntro();
             }
-        }, prefersReducedPreloader ? 50 : 350);
+        }, prefersReducedPreloader ? 50 : 150);
     }
 
     // 3. Sticky Navbar & Scroll-to-Top Button
@@ -353,11 +353,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // A. Hero Banner Entrance (plays cleanly right after preloader reveals the page)
+        // A. Hero Banner Entrance (keeps opacity: 1 for immediate LCP paint)
         let heroPlayed = false;
         const heroEls = document.querySelectorAll('.banner-style-one-area h2, .banner-style-one-area .content p, .banner-style-one-area p.quotes, .banner-style-one-area .hero-actions');
         if (!prefersReducedMotion && heroEls.length) {
-            gsap.set(heroEls, { opacity: 0, y: 32, force3D: true });
+            gsap.set(heroEls, { y: 16, force3D: true });
         }
         window.playHeroEntrance = () => {
             if (heroPlayed || prefersReducedMotion) {
@@ -366,10 +366,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             heroPlayed = true;
             gsap.to(heroEls, {
-                opacity: 1,
                 y: 0,
-                duration: 0.75,
-                stagger: 0.1,
+                duration: 0.5,
+                stagger: 0.06,
                 ease: 'power3.out',
                 force3D: true,
                 clearProps: 'transform,opacity'
@@ -1154,7 +1153,39 @@ document.addEventListener('DOMContentLoaded', () => {
         triggerDropOnCenter();
     }
 
-    initToolsPhysicsPlayground();
+    // Lazy-load Matter.js (81.5 KB) only when #tools-stage approaches the viewport
+    (function lazyInitToolsPhysics() {
+        const toolsStageEl = document.getElementById('tools-stage');
+        if (!toolsStageEl) return;
+
+        let loaded = false;
+        const boot = () => {
+            if (loaded) return;
+            loaded = true;
+            if (typeof Matter !== 'undefined') {
+                initToolsPhysicsPlayground();
+                return;
+            }
+            const s = document.createElement('script');
+            s.src = 'assets/vendor/matter.min.js';
+            s.defer = true;
+            s.onload = () => initToolsPhysicsPlayground();
+            s.onerror = () => initToolsPhysicsPlayground();
+            document.body.appendChild(s);
+        };
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) {
+                    io.disconnect();
+                    boot();
+                }
+            }, { rootMargin: '500px 0px' });
+            io.observe(toolsStageEl);
+        } else {
+            boot();
+        }
+    })();
 
     // 13. Company Interview & Hiring Form (SMTP API)
     const contactForm = document.getElementById('contactInquiryForm');
