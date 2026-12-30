@@ -135,16 +135,16 @@ module.exports = async function contactHandler(req, res) {
 
   const name = stripHeaderBreaks(body.name).slice(0, 120);
   const email = stripHeaderBreaks(body.email).slice(0, 160);
-  const company = stripHeaderBreaks(body.company).slice(0, 140);
+  const company = stripHeaderBreaks(body.company || 'General Inquiry').slice(0, 140);
   const topic = stripHeaderBreaks(body.topic || 'Frontend Developer Role').slice(0, 120);
   const workMode = stripHeaderBreaks(body.workMode || 'Not specified').slice(0, 80);
   const interviewSlot = stripHeaderBreaks(body.interviewSlot || 'Flexible / To be scheduled').slice(0, 140);
   const message = String(body.message || '').trim().slice(0, 4000);
 
-  if (!name || !email || !company || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return sendJson(res, 400, {
       ok: false,
-      error: 'Please provide your name, work email, company name, and interview details.'
+      error: 'Please provide your name, email address, and message.'
     });
   }
 

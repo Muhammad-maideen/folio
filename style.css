@@ -3572,3 +3572,29 @@ img {
         line-height: 1.48;
     }
 }
+
+/* Copy Email Floating Toast */
+.copy-toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translate(-50%, 18px);
+    background: #141618;
+    color: var(--color-primary, #c1f24d);
+    border: 1px solid rgba(193, 242, 77, 0.45);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 999999;
+}
+
+.copy-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

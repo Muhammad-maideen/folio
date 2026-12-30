@@ -809,7 +809,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const showFeedback = (success) => {
                     if (success) {
                         btn.classList.add('copied');
-                        btn.setAttribute('title', 'Copied to clipboard!');
+                        btn.setAttribute('title', 'Email copied!');
                         const textSpan = btn.querySelector('.btn-copy-text');
                         if (textSpan) {
                             btn.innerHTML = hasIcon
@@ -818,6 +818,19 @@ document.addEventListener('DOMContentLoaded', () => {
                         } else {
                             btn.innerHTML = '<i class="fas fa-check"></i>';
                         }
+                        let toast = document.getElementById('copyEmailToast');
+                        if (!toast) {
+                            toast = document.createElement('div');
+                            toast.id = 'copyEmailToast';
+                            toast.className = 'copy-toast';
+                            toast.setAttribute('role', 'status');
+                            toast.setAttribute('aria-live', 'polite');
+                            document.body.appendChild(toast);
+                        }
+                        toast.textContent = 'Email copied!';
+                        toast.classList.add('is-visible');
+                        clearTimeout(toast._hideTimer);
+                        toast._hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
                     } else {
                         btn.setAttribute('title', 'Failed to copy');
                         const textSpan = btn.querySelector('.btn-copy-text');
@@ -1212,16 +1225,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const name = nameInput ? nameInput.value.trim() : '';
             const senderEmail = emailInput ? emailInput.value.trim() : '';
-            const company = companyInput ? companyInput.value.trim() : '';
+            const company = (companyInput ? companyInput.value.trim() : '') || 'General Inquiry';
             const topic = topicInput ? topicInput.value : 'Frontend Developer (React.js)';
             const workMode = workModeInput ? workModeInput.value : 'Remote';
             const interviewSlot = slotInput ? slotInput.value.trim() : '';
             const message = messageInput ? messageInput.value.trim() : '';
             const website = websiteInput ? websiteInput.value : '';
 
-            if (!name || !senderEmail || !company || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
+            if (!name || !senderEmail || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
                 if (contactStatus) {
-                    contactStatus.textContent = 'Please enter your name, work email, company name, and interview details.';
+                    contactStatus.textContent = 'Please enter your name, email address, and message.';
                     contactStatus.classList.add('is-error');
                 }
                 return;
