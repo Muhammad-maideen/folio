@@ -1535,3 +1535,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateCounter(getVisibleSlides());
 });
+
+// Floating Collapsible Resume Pill
+document.addEventListener('DOMContentLoaded', () => {
+    const pill = document.getElementById('floatingResumePill');
+    const closeBtn = document.getElementById('resumePillClose');
+    const downloadLink = document.getElementById('resumePillDownload');
+    if (!pill || !closeBtn || !downloadLink) return;
+
+    closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        pill.classList.add('is-collapsed');
+    });
+
+    pill.addEventListener('click', (e) => {
+        if (pill.classList.contains('is-collapsed')) {
+            e.preventDefault();
+            pill.classList.remove('is-collapsed');
+        }
+    });
+
+    downloadLink.addEventListener('click', (e) => {
+        if (pill.classList.contains('is-collapsed')) {
+            e.preventDefault();
+            pill.classList.remove('is-collapsed');
+        }
+    });
+});
