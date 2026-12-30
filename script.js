@@ -594,7 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const unrevealedCols = rowCards.filter(col => !col.dataset.cardRevealed);
                 if (!unrevealedCols.length) return;
                 const innerCards = unrevealedCols
-                    .map(col => col.querySelector('.portfolio-style-one'))
+                    .map(col => col.querySelector('.portfolio-style-one, .project-flip-card'))
                     .filter(Boolean);
                 if (!innerCards.length) return;
 

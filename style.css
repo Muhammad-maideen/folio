@@ -3311,9 +3311,6 @@ img {
 }
 
 .projects-cards-right .project-item {
-    position: relative !important;
-    top: auto !important;
-    z-index: auto !important;
     width: 100%;
     margin: 0;
 }
@@ -3544,6 +3541,9 @@ img {
     }
 
     .projects-cards-right .project-item {
+        position: relative !important;
+        top: auto !important;
+        z-index: auto !important;
         flex: 0 0 100%;
         width: 100%;
         max-width: 100%;
